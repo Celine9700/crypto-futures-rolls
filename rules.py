@@ -22,3 +22,19 @@ def fixed(roll_days):
         later = [r["series"] for r in after(rows, held) if r["days_to_expiry"] > roll_days]
         return later[0] if later else held
     return rule
+
+
+def to_settlement(held, rows, day):
+    """Hold the nearest contract until the exchange settles it."""
+    return held if held else (rows[0]["series"] if rows else None)
+
+
+def volume_crossover(held, rows, day):
+    """Move on once a later contract traded more over the last 24 known hours. Never move back."""
+    if not rows:
+        return None
+    if held is None:
+        return max(rows, key=lambda r: r["info_volume"])["series"]
+    now = next(r for r in rows if r["series"] == held)
+    later = [r for r in after(rows, held) if r["info_volume"] > now["info_volume"]]
+    return max(later, key=lambda r: r["info_volume"])["series"] if later else held
