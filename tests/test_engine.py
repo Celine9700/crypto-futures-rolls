@@ -30,3 +30,29 @@ def test_a_stitched_jump_is_never_profit():
     book, trades = engine.simulate(market, switch_on(3), FREE)
     assert [b["value"] for b in book] == [1_000_000.0] * 6
     assert [t["action"] for t in trades] == ["buy", "sell", "buy back", "sell", "buy back", "sell"]
+
+
+@pytest.fixture
+def costs():
+    return engine.Costs(0.0005, 0.001, 0.0005, {f"{v}:ALL:{k}": 1.0 for v in ("um", "cm") for k in ("front", "next", "perp")}, {"OTHER": 1.0})
+
+
+def test_a_roll_costs_exactly_two_trades(costs):
+    market = days([100.0] * 6, {"A": [101.0] * 6, "B": [106.0] * 6})
+    book, _ = engine.simulate(market, switch_on(3), costs)
+    q = 0.75 * 1e6 * (1 - 0.001 - 0.0001 - 0.0005 - 0.0001) / 100
+    assert book[3]["value"] - book[2]["value"] == pytest.approx(-q * (101 + 106) * 0.0006, rel=1e-9)
+
+
+def test_inverse_profit_matches_the_hand_example():
+    # $10,000 of face, short from 50,000 to 40,000: 10,000 * (1/40,000 - 1/50,000) = 0.05 coin, worth $2,000.
+    market = days([50_000.0, 40_000.0], {"A": [50_000.0, 40_000.0]}, inverse=True)
+    book, trades = engine.simulate(market, lambda *a: "A", FREE, capital=10_000.0, close_at_end=False)
+    assert trades[1]["size"] == 10_000.0
+    assert book[1]["futures"] == pytest.approx(0.05 * 40_000)
+    assert book[1]["spot"] == pytest.approx(-2_000) and book[1]["value"] == pytest.approx(10_000)
+
+
+def test_inverse_face_is_a_whole_number_of_contracts():
+    book, trades = engine.simulate(days([333.0] * 3, {"A": [333.0] * 3}, inverse=True), lambda *a: "A", FREE, capital=10_050.0)
+    assert trades[1]["size"] == 10_000.0
