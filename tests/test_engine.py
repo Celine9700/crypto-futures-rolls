@@ -56,3 +56,17 @@ def test_inverse_profit_matches_the_hand_example():
 def test_inverse_face_is_a_whole_number_of_contracts():
     book, trades = engine.simulate(days([333.0] * 3, {"A": [333.0] * 3}, inverse=True), lambda *a: "A", FREE, capital=10_050.0)
     assert trades[1]["size"] == 10_000.0
+
+
+def test_settlement_uses_the_delivery_price_and_fee(costs):
+    market = days([100.0, 100.0, 100.0], {"A": [102.0, 101.0, 100.5]}, expiry_at={"A": 2})
+    book, trades = engine.simulate(market, lambda held, rows, day: held or (rows[0]["series"] if rows else None), costs)
+    q = trades[1]["size"]
+    assert [t["action"] for t in trades] == ["buy", "sell", "settle", "sell"]
+    assert book[2]["futures"] == pytest.approx(q * 0.5) and book[2]["delivery"] == pytest.approx(-q * 100.5 * 0.0005)
+
+
+def test_held_to_settlement_the_hedge_earns_the_opening_basis():
+    market = days([100.0, 130.0, 80.0], {"A": [103.0, 131.0, 80.0]}, expiry_at={"A": 2})
+    book, trades = engine.simulate(market, lambda held, rows, day: held or (rows[0]["series"] if rows else None), FREE)
+    assert book[-1]["value"] - 1e6 == pytest.approx(trades[1]["size"] * 3.0)
