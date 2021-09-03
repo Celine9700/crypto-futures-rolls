@@ -70,3 +70,11 @@ def test_held_to_settlement_the_hedge_earns_the_opening_basis():
     market = days([100.0, 130.0, 80.0], {"A": [103.0, 131.0, 80.0]}, expiry_at={"A": 2})
     book, trades = engine.simulate(market, lambda held, rows, day: held or (rows[0]["series"] if rows else None), FREE)
     assert book[-1]["value"] - 1e6 == pytest.approx(trades[1]["size"] * 3.0)
+
+
+def test_margin_is_restored_the_day_after_a_breach():
+    path = [100.0, 130.0, 130.0, 130.0]
+    book, trades = engine.simulate(days(path, {"A": path}), lambda *a: "A", FREE)
+    assert book[1]["margin_ratio"] < engine.Margin().floor and book[1]["held"] == "A"
+    assert [t["day"].day for t in trades if t["action"] == "resize"] == [3]
+    assert book[2]["margin_ratio"] == pytest.approx(1 / 3)

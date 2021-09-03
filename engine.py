@@ -57,6 +57,7 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
     """
     cash, coins, short, held = capital, 0.0, 0.0, None   # short: coins (linear) or dollars of face (inverse)
     last_price = last_spot = None
+    resize = False
     book, trades = [], []
     value = capital
     for i, d in enumerate(days):
@@ -148,15 +149,29 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
                         short = coins
                     trade_future(row, short, "sell")
                     held = want
+                    resize = False
                 last_price = rows[held]["price"] if held else None
+        elif held is not None and resize and rows[held]["can_trade"] and d["spot_fresh"]:
+            # 4. Restore the target size. The breach was seen a day earlier.
+            row = rows[held]
+            if inverse:
+                new = float(int(coins * spot / row["multiplier"]) * row["multiplier"])
+            else:
+                new = margin.spot_share * (cash + coins * spot) / spot
+                trade_spot(new - coins)
+            trade_future(row, abs(new - short), "resize")
+            trades[-1]["short_after"] = float(new)
+            short = coins if not inverse else new
+            resize = False
 
-        # 4. Books must balance.
+        # 5. Books must balance.
         new_value = cash + coins * spot
         gap = new_value - value - sum(part.values())
         if abs(gap) > 1e-6 * max(1.0, capital / 1e6):
             raise AssertionError(f"books differ by {gap} on {d['day']}")
         if held is not None:
             ratio = cash / (short * last_price) if not inverse else abs(coins * spot / short - 1)
+            resize = resize or (not margin.floor <= ratio <= margin.ceiling if not inverse else ratio > margin.drift)
         else:
             ratio = None
         ret = new_value / value - 1
