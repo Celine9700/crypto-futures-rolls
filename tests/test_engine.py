@@ -78,3 +78,14 @@ def test_margin_is_restored_the_day_after_a_breach():
     assert book[1]["margin_ratio"] < engine.Margin().floor and book[1]["held"] == "A"
     assert [t["day"].day for t in trades if t["action"] == "resize"] == [3]
     assert book[2]["margin_ratio"] == pytest.approx(1 / 3)
+
+
+def test_rules():
+    rows = [{"series": "A", "days_to_expiry": 7.0, "info_basis": 0.001, "info_volume": 5.0}, {"series": "B", "days_to_expiry": 98.0, "info_basis": 0.03, "info_volume": 6.0}]
+    assert rules.fixed(7)("A", rows, None) == "B" and rules.fixed(6)("A", rows, None) == "A" and rules.fixed(7)(None, rows, None) == "B"
+    assert rules.volume_crossover("A", rows, None) == "B" and rules.volume_crossover("B", rows[::-1], None) == "B"
+    assert rules.to_settlement("A", rows, None) == "A"
+    far = [dict(rows[0], days_to_expiry=90.0, info_basis=0.01), dict(rows[1], days_to_expiry=180.0, info_basis=0.04)]
+    # Extra yield 4.06% a year for 60 days is 66.7 bps, against a 12 bp cost of moving.
+    assert rules.carry(lambda r: 0.0006, 60, 1, 7, 0)("A", far, None) == "B"
+    assert rules.carry(lambda r: 0.0006, 60, 6, 7, 0)("A", far, None) == "A"
