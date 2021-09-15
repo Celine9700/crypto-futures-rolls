@@ -21,3 +21,30 @@ def mean_test(x, block=20, reps=10_000, seed=7, scale=365.0):
     p = (1 + np.sum(np.abs(boot - mean) >= abs(mean))) / (reps + 1)
     low, high = np.quantile(boot, [0.025, 0.975])
     return {"mean": mean * scale, "low": low * scale, "high": high * scale, "se": boot.std(ddof=1) * scale, "p": float(p), "n": len(x)}
+
+
+def holm(p):
+    """Holm step-down adjusted p-values, in the original order."""
+    p = np.asarray(p, float)
+    order = np.argsort(p)
+    adjusted, running = np.empty(len(p)), 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (len(p) - rank) * p[i])
+        adjusted[i] = min(1.0, running)
+    return adjusted.tolist()
+
+
+def hac(x, y, lags):
+    """OLS of y on a constant and x with Newey-West (Bartlett) errors. Returns slope, error, t and p."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    X = np.column_stack([np.ones(len(x)), x])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    u = X * (y - X @ beta)[:, None]
+    S = u.T @ u
+    for k in range(1, lags + 1):
+        g = u[k:].T @ u[:-k]
+        S += (1 - k / (lags + 1)) * (g + g.T)
+    inv = np.linalg.inv(X.T @ X)
+    se = math.sqrt((inv @ S @ inv)[1, 1])
+    t = beta[1] / se
+    return {"slope": float(beta[1]), "se": se, "t": float(t), "p": float(2 * norm.sf(abs(t))), "n": len(x)}
