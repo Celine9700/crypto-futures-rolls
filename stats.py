@@ -48,3 +48,20 @@ def hac(x, y, lags):
     se = math.sqrt((inv @ S @ inv)[1, 1])
     t = beta[1] / se
     return {"slope": float(beta[1]), "se": se, "t": float(t), "p": float(2 * norm.sf(abs(t))), "n": len(x)}
+
+
+def slope_bootstrap(x, y, block, reps=5000, seed=11):
+    """Two-sided p-value for the slope from resampling blocks of (x, y) pairs."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+
+    def slope(a, b):
+        a = a - a.mean(-1, keepdims=True)
+        return (a * (b - b.mean(-1, keepdims=True))).sum(-1) / (a * a).sum(-1)
+    base = slope(x, y)
+    boot = []
+    for k in range(0, reps, 500):
+        i = block_indices(len(x), block, min(500, reps - k), seed + k)
+        boot.append(slope(x[i], y[i]))
+    boot = np.concatenate(boot)
+    low, high = np.quantile(boot, [0.025, 0.975])
+    return {"p": float((1 + np.sum(np.abs(boot - base) >= abs(base))) / (len(boot) + 1)), "low": float(low), "high": float(high)}
