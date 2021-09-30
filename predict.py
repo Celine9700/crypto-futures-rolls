@@ -26,3 +26,21 @@ def features(days):
     change = np.full(len(level), math.nan)
     change[7:] = level[7:] - level[:-7]
     return {"level": level, "slope": np.array(slope), "change": change}
+
+
+def outcomes(days, h):
+    """Log returns from 08:00 today to 08:00 in h days, on the same contracts throughout."""
+    n = len(days)
+    out = {k: np.full(n, math.nan) for k in TARGETS}
+    tables = [{r["series"]: r["price"] for r in d["contracts"]} for d in days]
+    for i in range(n - h):
+        now, then = days[i], days[i + h]
+        spot = math.log(then["spot"] / now["spot"])
+        out["spot"][i] = spot
+        rows = [r for r in now["contracts"] if not r["is_expiry"] and r["days_to_expiry"] > h and r["price"] and tables[i + h].get(r["series"])]
+        moves = [math.log(tables[i + h][r["series"]] / r["price"]) for r in rows]
+        if moves:
+            out["hedged"][i] = spot - moves[0]
+        if len(moves) > 1:
+            out["spread"][i] = moves[1] - moves[0]
+    return out
