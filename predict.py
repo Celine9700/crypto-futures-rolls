@@ -44,3 +44,33 @@ def outcomes(days, h):
         if len(moves) > 1:
             out["spread"][i] = moves[1] - moves[0]
     return out
+
+
+def study(days, coin, horizons=(7, 30), first_fit=365, score_from=None, reps=5000):
+    """In-sample slopes and out-of-sample fit for every predictor, target and horizon.
+
+    score_from: first day to include. Earlier days are used only to fit forecasts.
+    """
+    x = features(days)
+    start = 0 if score_from is None else next(i for i, d in enumerate(days) if d["day"].date() >= score_from)
+    rows = []
+    for h in horizons:
+        y = outcomes(days, h)
+        for t in TARGETS:
+            for p in PREDICTORS:
+                keep = np.flatnonzero(~np.isnan(x[p]) & ~np.isnan(y[t]))
+                a, b, position = x[p][keep] * 100, y[t][keep] * 1e4, int(np.searchsorted(keep, start))
+                fit = stats.hac(a[position:], b[position:], 2 * h)
+                boot = stats.slope_bootstrap(a[position:], b[position:], max(20, 2 * h), reps)
+                oos = stats.out_of_sample(a, b, h, first_fit, start=position)
+                rows.append({"coin": coin, "target": t, "predictor": p, "horizon": h, "slope_bps_per_point": fit["slope"], "hac_t": fit["t"],
+                             "hac_p": fit["p"], "boot_p": boot["p"], "low": boot["low"], "high": boot["high"], "n": fit["n"],
+                             "oos_n": oos["n"], "r2_vs_zero": oos["r2_vs_zero"], "r2_vs_mean": oos["r2_vs_mean"]})
+    return rows
+
+
+def adjust(rows):
+    """Holm across the whole grid, on the larger of the two p-values."""
+    for r, p in zip(rows, stats.holm([max(r["hac_p"], r["boot_p"]) for r in rows])):
+        r["holm_p"] = p
+    return rows
