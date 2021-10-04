@@ -65,3 +65,33 @@ def slope_bootstrap(x, y, block, reps=5000, seed=11):
     boot = np.concatenate(boot)
     low, high = np.quantile(boot, [0.025, 0.975])
     return {"p": float((1 + np.sum(np.abs(boot - base) >= abs(base))) / (len(boot) + 1)), "low": float(low), "high": float(high)}
+
+
+def out_of_sample(x, y, horizon, first, step=30, start=None):
+    """Forecast y with an expanding regression on x. y[i] is only known at i + horizon.
+
+    first: rows needed before the first forecast. start: first row to score.
+    Returns R2 against zero and against the mean known at the time.
+    """
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    forecast, average = np.full(len(y), np.nan), np.full(len(y), np.nan)
+    beta = None
+    for i in range(first + horizon, len(y)):
+        if beta is None or (i - first - horizon) % step == 0:
+            known = i - horizon      # the return ending today finishes after the decision
+            beta = np.linalg.lstsq(np.column_stack([np.ones(known), x[:known]]), y[:known], rcond=None)[0]
+            mean = y[:known].mean()
+        forecast[i], average[i] = beta[0] + beta[1] * x[i], mean
+    ok = ~np.isnan(forecast)
+    if start is not None:
+        ok &= np.arange(len(y)) >= start
+    if not ok.any():
+        return {"n": 0, "r2_vs_zero": None, "r2_vs_mean": None}
+    error = np.sum((y[ok] - forecast[ok]) ** 2)
+    return {"n": int(ok.sum()), "r2_vs_zero": float(1 - error / np.sum(y[ok] ** 2)),
+            "r2_vs_mean": float(1 - error / np.sum((y[ok] - average[ok]) ** 2))}
+
+
+def detectable(se_per_root_day, days, power=0.8, alpha=0.05):
+    """Smallest yearly mean that a two-sided test finds with the given power."""
+    return (norm.ppf(1 - alpha / 2) + norm.ppf(power)) * se_per_root_day / math.sqrt(days) * 365
