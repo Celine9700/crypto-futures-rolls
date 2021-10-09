@@ -4,6 +4,7 @@ import pytest
 import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
+import pairs
 import stats
 
 
@@ -37,3 +38,17 @@ def test_out_of_sample_forecast_ignores_the_future():
     first = stats.out_of_sample(x[:111], late[:111], 10, 100)
     assert first["n"] == 1
     assert first["r2_vs_zero"] == pytest.approx(1 - ((1e6 - 2 * x[110]) / 1e6) ** 2, abs=1e-6)
+
+
+def test_gap_trades_use_only_earlier_hours():
+    rng = np.random.default_rng(5)
+    near = np.cumsum(rng.normal(0, 0.005, 1500))
+    gap = np.zeros(1500)
+    for i in range(1, 1500):
+        gap[i] = 0.9 * gap[i - 1] + rng.normal(0, 0.001)
+    full = pairs.trade_gap(near, near + gap, 0.0)
+    short = pairs.trade_gap(near[:1200], (near + gap)[:1200], 0.0)
+    assert len(full) > len(short) > 3 and full[:len(short) - 1] == short[:-1]
+    assert sum(t["gross"] for t in full) > 0
+    paid = pairs.trade_gap(near, near + gap, 0.0006)
+    assert paid[0]["gross"] - paid[0]["net"] == pytest.approx(2 * 0.0006 * (1 + abs(paid[0]["beta"])))
