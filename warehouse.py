@@ -42,3 +42,42 @@ def series_name(path):
     if symbol[-6:].isdigit():
         return f"{venue}:{symbol}", "dated"
     return f"{venue}:{symbol.removesuffix('_PERP')}:perp", "perp"
+
+
+def stage(cutoff):
+    """Write parquet staging files with rows strictly before cutoff (a UTC date)."""
+    out = ROOT / "data" / f"stage_{cutoff}"
+    out.mkdir(parents=True, exist_ok=True)
+    files = sorted(RAW.rglob("*.zip"))
+    note = out / "files.txt"
+    if note.exists() and note.read_text() == str(len(files)):
+        return out
+    limit = int(dt.datetime.combine(cutoff, dt.time(), dt.timezone.utc).timestamp() * 1000)
+    groups = {}
+    for p in files:
+        if "fundingRate" not in p.parts:
+            groups.setdefault((*series_name(p), "1m" in p.parts), []).append(p)
+    hourly, minute = [], []
+    for (series, kind, is_minute), paths in groups.items():
+        t = pl.concat([read_bars(p) for p in paths]).filter(pl.col("raw_time") < limit)
+        t = t.select(pl.lit(series).alias("series"), pl.lit(kind).alias("kind"), pl.all())
+        if is_minute:
+            t = t.with_columns(pl.lit(series.removesuffix(":index")).alias("series"))
+        if len(t):
+            (minute if is_minute else hourly).append(t)
+    pl.concat(hourly).write_parquet(out / "bars.parquet")
+    pl.concat(minute).write_parquet(out / "index_1m.parquet")
+    rows = []
+    for p in sorted(RAW.glob("futures/um/monthly/fundingRate/*/*.zip")):
+        t = read_zip(p)
+        rows.append(t.select(pl.lit(f"um:{p.parent.name}:perp").alias("series"), pl.col(t.columns[0]).cast(pl.Int64).alias("raw_time"),
+                             pl.col(t.columns[2]).cast(pl.Float64).alias("rate")))
+    for p in sorted((ROOT / "data" / "api").glob("funding_*.json")):
+        j = [x for x in json.loads(p.read_text()) if x["fundingTime"] < limit]
+        if j:
+            name = "cm:" + p.stem.removeprefix("funding_").removesuffix("_PERP") + ":perp"
+            rows.append(pl.DataFrame({"series": [name] * len(j), "raw_time": [x["fundingTime"] for x in j],
+                                      "rate": [float(x["fundingRate"]) for x in j]}))
+    pl.concat(rows).filter(pl.col("raw_time") < limit).write_parquet(out / "funding.parquet")
+    note.write_text(str(len(files)))
+    return out
