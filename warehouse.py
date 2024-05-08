@@ -81,3 +81,25 @@ def stage(cutoff):
     pl.concat(rows).filter(pl.col("raw_time") < limit).write_parquet(out / "funding.parquet")
     note.write_text(str(len(files)))
     return out
+
+
+def build(folder, first_day, last_day):
+    """Build every table from staged parquet files and return the connection."""
+    con = duckdb.connect()
+    con.execute("SET memory_limit='600MB'; SET threads=2")
+    con.execute(f"SET temp_directory='{(ROOT / 'data' / 'tmp').as_posix()}'")
+    folder = Path(folder).as_posix()
+    con.execute(f"CREATE VIEW raw_bars AS SELECT * FROM read_parquet('{folder}/bars.parquet')")
+    con.execute(f"CREATE VIEW raw_index_1m AS SELECT * FROM read_parquet('{folder}/index_1m.parquet')")
+    con.execute(f"CREATE VIEW raw_funding AS SELECT * FROM read_parquet('{folder}/funding.parquet')")
+    for name in ('01_tables',):
+        sql = (ROOT / "sql" / f"{name}.sql").read_text()
+        con.execute(sql.format(first_day=dt.date.fromisoformat(str(first_day)), last_day=dt.date.fromisoformat(str(last_day))))
+    return con
+
+
+def frame(con, query):
+    """Query result as a polars frame without needing pyarrow."""
+    cur = con.execute(query)
+    names = [d[0] for d in cur.description]
+    return pl.DataFrame(cur.fetchall(), schema=names, orient="row", infer_schema_length=None)
