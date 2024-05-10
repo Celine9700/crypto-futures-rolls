@@ -27,3 +27,19 @@ named AS (
 SELECT * EXCLUDE (last_trade_hour, data_end),
        CASE WHEN last_trade_hour < least(expiry, data_end) - INTERVAL 7 DAY THEN last_trade_hour + INTERVAL 1 HOUR END AS stopped_at
 FROM named;
+
+-- One row per series and hour. Exact duplicates collapse; bars printed at or
+-- after expiry are placeholders in the archive, so they are dropped.
+CREATE OR REPLACE TABLE bars AS
+SELECT r.series, r.kind, to_utc(r.raw_time) AS event_time,
+       to_utc(r.raw_time) + INTERVAL 1 HOUR AS known_at,
+       any_value(r.open) AS open, any_value(r.high) AS high, any_value(r.low) AS low,
+       any_value(r.close) AS close, any_value(r.volume) AS volume, any_value(r.quote_volume) AS quote_volume
+FROM raw_bars r LEFT JOIN contracts c USING (series)
+WHERE c.expiry IS NULL OR to_utc(r.raw_time) < coalesce(c.stopped_at, c.expiry)
+GROUP BY ALL;
+
+CREATE OR REPLACE TABLE funding AS
+SELECT DISTINCT series, date_trunc('hour', to_utc(raw_time)) AS event_time,
+       date_trunc('hour', to_utc(raw_time)) AS known_at, rate
+FROM raw_funding;
