@@ -43,3 +43,27 @@ CREATE OR REPLACE TABLE funding AS
 SELECT DISTINCT series, date_trunc('hour', to_utc(raw_time)) AS event_time,
        date_trunc('hour', to_utc(raw_time)) AS known_at, rate
 FROM raw_funding;
+
+-- Approximate the last hour of the index with minute midpoints.
+CREATE OR REPLACE TABLE settlement AS
+SELECT series, event_time, event_time AS known_at, price_60m AS price,
+       * EXCLUDE (series, event_time)
+FROM (
+  SELECT c.series, c.expiry AS event_time,
+         avg((m.open + m.close) / 2) AS price_60m,
+         count(*) AS minutes,
+         arg_max(m.close, m.raw_time) AS last_index,
+         (SELECT arg_max(b.close, b.event_time) FROM bars b WHERE b.series = c.series) AS last_trade
+  FROM contracts c
+  JOIN raw_index_1m m
+    ON m.series = c.venue || ':' || c.coin || CASE WHEN c.inverse THEN 'USD' ELSE 'USDT' END
+   AND to_utc(m.raw_time) >= c.expiry - INTERVAL 60 MINUTE AND to_utc(m.raw_time) < c.expiry
+  WHERE c.stopped_at IS NULL
+  GROUP BY c.series, c.expiry)
+UNION ALL BY NAME
+-- Early stops settle at the index in the last hour that traded.
+SELECT c.series, c.stopped_at AS event_time, c.stopped_at AS known_at, (i.open + i.close) / 2 AS price, 60 AS minutes, i.close AS last_index,
+       (SELECT arg_max(b.close, b.event_time) FROM bars b WHERE b.series = c.series) AS last_trade
+FROM contracts c JOIN bars i ON i.series = c.venue || ':' || c.coin || CASE WHEN c.inverse THEN 'USD:index' ELSE 'USDT:spot' END
+ AND i.event_time = c.stopped_at - INTERVAL 1 HOUR
+WHERE c.stopped_at IS NOT NULL;
