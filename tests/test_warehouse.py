@@ -33,3 +33,7 @@ def test_no_asof_query_ever_returns_an_unlisted_or_expired_contract(con):
         for (series, known_at) in con.execute("SELECT series, price_known_at FROM curve_asof(?::TIMESTAMP)", [t]).fetchall():
             code = series[-6:]
             assert LISTED[code].replace(tzinfo=None) < t < expiry(code).replace(tzinfo=None) and known_at <= t
+
+
+def test_the_clean_market_has_no_holes_or_bad_prices(con):
+    assert con.execute("SELECT sum(n) FROM quality WHERE check_name IN ('bad_timestamp','missing_bars','duplicate_rows','bad_ohlc')").fetchone()[0] == 0
