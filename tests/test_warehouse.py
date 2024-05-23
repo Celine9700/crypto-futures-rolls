@@ -37,3 +37,19 @@ def test_no_asof_query_ever_returns_an_unlisted_or_expired_contract(con):
 
 def test_the_clean_market_has_no_holes_or_bad_prices(con):
     assert con.execute("SELECT sum(n) FROM quality WHERE check_name IN ('bad_timestamp','missing_bars','duplicate_rows','bad_ohlc')").fetchone()[0] == 0
+
+
+def test_quality_checks_find_planted_faults(tmp_path):
+    bars, minute, fund = market()
+    s = "um:BTCUSDT_210326"
+    t0 = bars.filter(pl.col("series") == s)["raw_time"][0]
+    is_s, hour = pl.col("series") == s, (pl.col("raw_time") - t0) // 3_600_000
+    bars = bars.filter(~(is_s & hour.is_between(100, 104)))                                       # five missing bars
+    bars = bars.with_columns(volume=pl.when(is_s & hour.is_between(200, 229)).then(0.0).otherwise("volume"))
+    bars = bars.with_columns([pl.when(is_s & hour.is_between(200, 229)).then(30_000.0).otherwise(c).alias(c) for c in ("open", "high", "low", "close")])
+    bars = pl.concat([bars, bars.filter(is_s & (hour == 50))])                                    # one duplicate
+    bars = bars.filter(~pl.col("series").is_in(["cm:BTCUSD_210625"]))                             # a contract goes missing
+    con = build(tmp_path / "m", (bars, minute, fund))
+    q = {k: n for k, n in con.execute(f"SELECT check_name, n FROM quality WHERE series='{s}'").fetchall()}
+    assert (q["missing_bars"], q["zero_volume"], q["stale_price"], q["duplicate_rows"], q["bars_after_expiry"]) == (5, 30, 30, 1, 5)
+    assert con.execute("SELECT venue, coin, expiry FROM missing_contracts").fetchall() == [("cm", "BTC", T(2021, 6, 25, 8))]

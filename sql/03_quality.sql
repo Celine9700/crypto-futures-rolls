@@ -34,3 +34,14 @@ SELECT 'bad_ohlc', series, count(*) FILTER (WHERE NOT (low <= least(open, close)
 FROM bars GROUP BY series
 UNION ALL
 SELECT 'settlement_minutes_missing', series, 60 - minutes FROM settlement;
+
+-- Missing-contract alarm. The expected calendar is worked out from the rule
+-- (last Friday of March, June, September and December), not from the files, so
+-- a quarter missing for every coin still raises it.
+CREATE OR REPLACE VIEW missing_contracts AS
+WITH span AS (SELECT venue, coin, min(expiry) AS a, max(expiry) AS b FROM contracts GROUP BY ALL),
+     quarters AS (SELECT unnest(generate_series(DATE '2020-03-01', current_date, INTERVAL 3 MONTH)) AS m),
+     dates AS (SELECT last_day(m) - CAST((isodow(last_day(m)) + 2) % 7 AS INTEGER) + INTERVAL 8 HOUR AS expiry FROM quarters)
+SELECT s.venue, s.coin, d.expiry FROM span s JOIN dates d ON d.expiry BETWEEN s.a AND s.b
+ANTI JOIN contracts c ON c.venue = s.venue AND c.coin = s.coin AND c.expiry = d.expiry
+ORDER BY ALL;
