@@ -45,3 +45,8 @@ WITH span AS (SELECT venue, coin, min(expiry) AS a, max(expiry) AS b FROM contra
 SELECT s.venue, s.coin, d.expiry FROM span s JOIN dates d ON d.expiry BETWEEN s.a AND s.b
 ANTI JOIN contracts c ON c.venue = s.venue AND c.coin = s.coin AND c.expiry = d.expiry
 ORDER BY ALL;
+
+-- Second alarm: days on which a coin had fewer than two visible contracts.
+CREATE OR REPLACE VIEW thin_curve_days AS
+SELECT venue, coin, day, count(DISTINCT series) AS visible FROM panel
+WHERE NOT is_expiry GROUP BY ALL HAVING count(DISTINCT series) < 2;

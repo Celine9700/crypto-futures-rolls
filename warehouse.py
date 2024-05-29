@@ -92,7 +92,7 @@ def build(folder, first_day, last_day):
     con.execute(f"CREATE VIEW raw_bars AS SELECT * FROM read_parquet('{folder}/bars.parquet')")
     con.execute(f"CREATE VIEW raw_index_1m AS SELECT * FROM read_parquet('{folder}/index_1m.parquet')")
     con.execute(f"CREATE VIEW raw_funding AS SELECT * FROM read_parquet('{folder}/funding.parquet')")
-    for name in ('01_tables', '02_asof', '03_quality'):
+    for name in ('01_tables', '02_asof', '04_panel', '03_quality'):
         sql = (ROOT / "sql" / f"{name}.sql").read_text()
         con.execute(sql.format(first_day=dt.date.fromisoformat(str(first_day)), last_day=dt.date.fromisoformat(str(last_day))))
     return con

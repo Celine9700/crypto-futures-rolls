@@ -53,3 +53,16 @@ def test_quality_checks_find_planted_faults(tmp_path):
     q = {k: n for k, n in con.execute(f"SELECT check_name, n FROM quality WHERE series='{s}'").fetchall()}
     assert (q["missing_bars"], q["zero_volume"], q["stale_price"], q["duplicate_rows"], q["bars_after_expiry"]) == (5, 30, 30, 1, 5)
     assert con.execute("SELECT venue, coin, expiry FROM missing_contracts").fetchall() == [("cm", "BTC", T(2021, 6, 25, 8))]
+
+
+def test_panel_information_ends_one_hour_before_the_trade(con):
+    assert con.execute("""SELECT count(*) FROM panel p JOIN contracts c USING (series)
+                          WHERE c.known_at > p.day - INTERVAL 1 HOUR""").fetchone()[0] == 0
+    # Recompute one day's basis by hand.
+    day, series = T(2021, 2, 10, 8), "um:BTCUSDT_210326"
+    b = frame(con, f"SELECT event_time, close, volume, quote_volume FROM bars WHERE series='{series}'")
+    s = frame(con, "SELECT event_time, close AS spot FROM bars WHERE series='um:BTCUSDT:spot'")
+    j = b.join(s, on="event_time").filter(pl.col("event_time").is_between(day - dt.timedelta(hours=25), day - dt.timedelta(hours=2)))
+    assert len(j) == 24
+    got = con.execute("SELECT info_basis, info_volume FROM panel WHERE day=? AND series=?", [day, series]).fetchone()
+    assert got == pytest.approx(((j["close"] / j["spot"]).log().mean(), j["quote_volume"].sum()))
