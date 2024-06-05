@@ -66,3 +66,15 @@ def test_panel_information_ends_one_hour_before_the_trade(con):
     assert len(j) == 24
     got = con.execute("SELECT info_basis, info_volume FROM panel WHERE day=? AND series=?", [day, series]).fetchone()
     assert got == pytest.approx(((j["close"] / j["spot"]).log().mean(), j["quote_volume"].sum()))
+
+
+def test_continuous_series(con):
+    c = frame(con, "SELECT * FROM continuous('um', 'BTC', 7)")
+    rolls = c.filter("rolled")
+    assert rolls["day"].to_list() == [T(2021, 3, 19, 8), T(2021, 6, 18, 8)]
+    price = dict(((r[0], r[1]), r[2]) for r in con.execute("SELECT day, series, price FROM panel WHERE venue='um'").fetchall())
+    for prev, now in zip(c.iter_rows(named=True), c[1:].iter_rows(named=True)):
+        actual_new, actual_old = price[now["day"], prev["series"]], price[prev["day"], prev["series"]]
+        assert now["difference_adjusted"] - prev["difference_adjusted"] == pytest.approx(actual_new - actual_old, abs=1e-6)
+        assert now["ratio_adjusted"] / prev["ratio_adjusted"] == pytest.approx(actual_new / actual_old)
+    assert c["unadjusted"][-1] == c["difference_adjusted"][-1] == c["ratio_adjusted"][-1]
