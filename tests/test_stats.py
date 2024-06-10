@@ -5,6 +5,7 @@ import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
 import pairs
+import predict
 import stats
 
 
@@ -38,6 +39,19 @@ def test_out_of_sample_forecast_ignores_the_future():
     first = stats.out_of_sample(x[:111], late[:111], 10, 100)
     assert first["n"] == 1
     assert first["r2_vs_zero"] == pytest.approx(1 - ((1e6 - 2 * x[110]) / 1e6) ** 2, abs=1e-6)
+
+
+def test_features_and_outcomes_line_up(data):
+    days = data["um", "BTC"]
+    f, y = predict.features(days), predict.outcomes(days, 7)
+    i = 40
+    d, e = days[i], days[i + 7]
+    price = [{r["series"]: r["price"] for r in z["contracts"]} for z in (d, e)]
+    a, b = [r["series"] for r in d["contracts"]][:2]
+    assert y["spread"][i] == pytest.approx(np.log(price[1][b] / price[0][b]) - np.log(price[1][a] / price[0][a]))
+    assert y["hedged"][i] == pytest.approx(np.log(e["spot"] / d["spot"]) - np.log(price[1][a] / price[0][a]))
+    assert f["change"][i] == pytest.approx(f["level"][i] - f["level"][i - 7])
+    assert f["slope"][i] == pytest.approx(0.05, abs=0.01)     # the invented market has yields of 5% and 10%
 
 
 def test_gap_trades_use_only_earlier_hours():

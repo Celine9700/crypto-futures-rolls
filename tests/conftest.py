@@ -79,3 +79,8 @@ def build(folder, frames, last="2021-07-10"):
 @pytest.fixture(scope="session")
 def con(tmp_path_factory):
     return build(tmp_path_factory.mktemp("market"), market())
+
+
+@pytest.fixture(scope="session")
+def data(con):
+    return study.load_days(con)
