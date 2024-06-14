@@ -32,6 +32,47 @@ def live(days, first=None, last=None):
     return [d for d in days[on[0]:on[-1] + 1] if (first is None or d["day"].date() >= first) and (last is None or d["day"].date() <= last)]
 
 
+def as_perpetual(days):
+    """The same days with the perpetual as the only contract."""
+    out = []
+    for d in days:
+        row = {"series": "perp", "days_to_expiry": None, "info_basis": 0.0, "info_volume": 0.0, "is_expiry": False,
+               "price": d["perp"], "can_trade": d["perp_can_trade"], "multiplier": 100 if d["coin"] == "BTC" else 10}
+        out.append({**d, "contracts": [row] if d["perp"] else []})
+    return out
+
+
+def rule_named(name, venue, coin, costs, choice):
+    if name == "fixed":
+        return rules.fixed(choice["roll_days"])
+    if name == "settle":
+        return rules.to_settlement
+    if name == "volume":
+        return rules.volume_crossover
+    if name == "perp":
+        return rules.always("perp")
+    if name == "carry":
+        def cost_of(row):
+            return costs.futures_fee + costs.half(venue, coin, engine.kind_of(row))
+        c = PROTOCOL["carry_rule"]
+        return rules.carry(cost_of, choice["horizon"], choice["multiple"], c["min_days"], c["min_volume_usd"][venue])
+    raise ValueError(name)
+
+
 def info_only(rule):
     """Pass a rule nothing except the columns known at 07:00."""
     return lambda held, rows, day: rule(held, [{k: r[k] for k in INFO} for r in rows], day)
+
+
+def run(data, venue, name, costs, choice, first=None, last=None, coins=None):
+    """Run one rule on every coin of a venue. Returns {coin: (book, trades)}."""
+    margin = engine.Margin(**PROTOCOL["margin"])
+    out = {}
+    for (v, coin), days in sorted(data.items()):
+        days = live(days, first, last)
+        if v != venue or (coins and coin not in coins) or len(days) < 30:
+            continue
+        if name == "perp":
+            days = as_perpetual(days)
+        out[coin] = engine.simulate(days, info_only(rule_named(name, v, coin, costs, choice)), costs, margin)
+    return out

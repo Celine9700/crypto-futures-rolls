@@ -84,3 +84,8 @@ def con(tmp_path_factory):
 @pytest.fixture(scope="session")
 def data(con):
     return study.load_days(con)
+
+
+@pytest.fixture
+def costs():
+    return study.engine.Costs(0.0005, 0.001, 0.0005, {f"{v}:ALL:{k}": 1.0 for v in ("um", "cm") for k in ("front", "next", "perp")}, {"OTHER": 1.0})

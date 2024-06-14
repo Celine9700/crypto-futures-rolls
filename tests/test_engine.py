@@ -7,6 +7,7 @@ import rules
 import study
 
 FREE = engine.Costs(0, 0, 0, {f"{v}:ALL:{k}": 0.0 for v in ("um", "cm") for k in ("front", "next", "perp")}, {"OTHER": 0.0})
+CHOICE = {"roll_days": 7, "horizon": 60, "multiple": 1}
 
 
 def days(spots, prices, inverse=False, expiry_at=None):
@@ -31,11 +32,6 @@ def test_a_stitched_jump_is_never_profit():
     book, trades = engine.simulate(market, switch_on(3), FREE)
     assert [b["value"] for b in book] == [1_000_000.0] * 6
     assert [t["action"] for t in trades] == ["buy", "sell", "buy back", "sell", "buy back", "sell"]
-
-
-@pytest.fixture
-def costs():
-    return engine.Costs(0.0005, 0.001, 0.0005, {f"{v}:ALL:{k}": 1.0 for v in ("um", "cm") for k in ("front", "next", "perp")}, {"OTHER": 1.0})
 
 
 def test_a_roll_costs_exactly_two_trades(costs):
@@ -79,6 +75,26 @@ def test_margin_is_restored_the_day_after_a_breach():
     assert book[1]["margin_ratio"] < engine.Margin().floor and book[1]["held"] == "A"
     assert [t["day"].day for t in trades if t["action"] == "resize"] == [3]
     assert book[2]["margin_ratio"] == pytest.approx(1 / 3)
+
+
+@pytest.mark.parametrize("venue", ["um", "cm"])
+@pytest.mark.parametrize("name", ["fixed", "settle", "volume", "carry", "perp"])
+def test_costs_are_the_only_difference_between_paid_and_free_runs(venue, name, data, costs, monkeypatch):
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}, "carry_rule": {"min_days": 7, "min_volume_usd": {"um": 0, "cm": 0}}})
+    book, _ = study.run(data, venue, name, costs, CHOICE)["BTC"]
+    for b in book:
+        assert b["value"] - b["start_value"] == pytest.approx(sum(b[p] for p in engine.PARTS), abs=1e-6)
+    assert sum(b["fees"] for b in book) < 0 and all(b["fees"] <= 0 and b["spread"] <= 0 and b["delivery"] <= 0 for b in book)
+
+
+def test_funding_goes_to_the_short_when_the_rate_is_positive(data, monkeypatch):
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}})
+    for venue in ("um", "cm"):
+        book, _ = study.run(data, venue, "perp", FREE, CHOICE)["BTC"]
+        # Three payments of 1 basis point a day on the short's value.
+        share = 0.75 if venue == "um" else 1.0
+        assert book[1]["funding"] == pytest.approx(3e-4 * share * 1e6, rel=0.03)
+        assert book[0]["funding"] == 0
 
 
 def test_rules():
