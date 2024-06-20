@@ -77,6 +77,35 @@ def test_margin_is_restored_the_day_after_a_breach():
     assert book[2]["margin_ratio"] == pytest.approx(1 / 3)
 
 
+def reference(days, holdings, q, costs):
+    """A second, much simpler calculation: contract by contract, no daily account."""
+    total = 0.0
+    start = 0
+    for i in range(1, len(days) + 1):
+        if i == len(days) or holdings[i] != holdings[start]:
+            name = holdings[start]
+            stop = min(i, len(days) - 1)
+            a = next(r for r in days[start]["contracts"] if r["series"] == name)
+            b = next(r for r in days[stop]["contracts"] if r["series"] == name)
+            total += q * (a["price"] - b["price"])
+            total -= q * a["price"] * (costs.futures_fee + costs.half("um", "BTC", engine.kind_of(a)))
+            total -= q * b["price"] * (costs.delivery_fee if b["is_expiry"] else costs.futures_fee + costs.half("um", "BTC", engine.kind_of(b)))
+            start = i
+    total += q * (days[-1]["spot"] - days[0]["spot"])
+    return total - q * (days[0]["spot"] + days[-1]["spot"]) * (costs.spot_fee + costs.spot_half("BTC"))
+
+
+@pytest.mark.parametrize("name", ["fixed", "settle", "volume", "carry"])
+def test_account_agrees_with_a_contract_by_contract_calculation(name, data, costs, monkeypatch):
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {"floor": -9.0, "ceiling": 99.0}, "carry_rule": {"min_days": 7, "min_volume_usd": {"um": 0, "cm": 0}}})
+    path = study.live(data["um", "BTC"], last=dt.date(2021, 7, 1))
+    book, trades = study.run(data, "um", name, costs, CHOICE, last=dt.date(2021, 7, 1))["BTC"]
+    held = [b["held"] for b in book]
+    held[-1] = held[-2]
+    assert len(set(held)) >= 2 and None not in held
+    assert book[-1]["value"] - 1e6 == pytest.approx(reference(path, held, trades[0]["size"], costs), abs=1e-4)
+
+
 @pytest.mark.parametrize("venue", ["um", "cm"])
 @pytest.mark.parametrize("name", ["fixed", "settle", "volume", "carry", "perp"])
 def test_costs_are_the_only_difference_between_paid_and_free_runs(venue, name, data, costs, monkeypatch):
