@@ -78,3 +78,40 @@ def test_continuous_series(con):
         assert now["difference_adjusted"] - prev["difference_adjusted"] == pytest.approx(actual_new - actual_old, abs=1e-6)
         assert now["ratio_adjusted"] / prev["ratio_adjusted"] == pytest.approx(actual_new / actual_old)
     assert c["unadjusted"][-1] == c["difference_adjusted"][-1] == c["ratio_adjusted"][-1]
+
+
+def test_a_contract_closed_early_is_settled_then_and_not_carried_at_a_dead_price(tmp_path, costs, monkeypatch):
+    bars, minute, fund = market()
+    stop = int(dt.datetime(2021, 4, 20, 10, tzinfo=dt.timezone.utc).timestamp() * 1000)
+    dead = (pl.col("series") == "cm:BTCUSD_210625") & (pl.col("raw_time") >= stop)
+    last = bars.filter((pl.col("series") == "cm:BTCUSD_210625") & (pl.col("raw_time") < stop))["close"][-1]
+    bars = bars.with_columns(volume=pl.when(dead).then(0.0).otherwise("volume")).with_columns(
+        [pl.when(dead).then(last).otherwise(c).alias(c) for c in ("open", "high", "low", "close")])
+    con = build(tmp_path / "m", (bars, minute, fund))
+    rows = con.execute("SELECT day, is_expiry, price FROM panel WHERE series='cm:BTCUSD_210625' ORDER BY day DESC LIMIT 2").fetchall()
+    index = con.execute("SELECT (open + close) / 2 FROM bars WHERE series='cm:BTCUSD:index' AND event_time=TIMESTAMP '2021-04-20 09:00:00'").fetchone()[0]
+    assert rows[0] == (T(2021, 4, 21, 8), True, pytest.approx(index)) and rows[1][:2] == (T(2021, 4, 20, 8), False)
+    assert con.execute("SELECT sum(n) FROM quality WHERE check_name='stopped_early'").fetchone()[0] == 1
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}})
+    book, trades = study.run(study.load_days(con), "cm", "settle", costs, {})["BTC"]
+    assert [str(t["day"].date()) for t in trades if t["action"] == "settle"] == ["2021-03-26", "2021-04-21"]
+    # The next contract is still a full hedge, so nothing jumps.
+    assert max(abs(b["ret"]) for b in book[60:]) < 0.02
+
+
+def test_changing_the_future_does_not_move_past_decisions(tmp_path, data, costs, monkeypatch):
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}, "carry_rule": {"min_days": 7, "min_volume_usd": {"um": 0, "cm": 0}}})
+    choice = {"roll_days": 7, "horizon": 60, "multiple": 1}
+    # Prices known at 07:00 on this day are untouched. Everything from the 07:00 bar on is changed.
+    day = T(2021, 3, 10, 8)
+    changed = study.load_days(build(tmp_path / "m", market(change_from=dt.datetime(2021, 3, 10, 7, tzinfo=dt.timezone.utc))))
+    moved = 0
+    for venue in ("um", "cm"):
+        for name in ("fixed", "settle", "volume", "carry"):
+            a = study.run(data, venue, name, costs, choice)["BTC"][0]
+            b = study.run(changed, venue, name, costs, choice)["BTC"][0]
+            past = [(x["held"], y["held"]) for x, y in zip(a, b) if x["day"] <= day]
+            assert len(past) > 60 and all(x == y for x, y in past), (venue, name)
+            moved += [x["held"] for x in a] != [y["held"] for y in b]
+            assert [x["value"] for x in a if x["day"] < day] == [y["value"] for y in b if y["day"] < day]
+    assert moved > 0      # the change was large enough to alter later decisions
