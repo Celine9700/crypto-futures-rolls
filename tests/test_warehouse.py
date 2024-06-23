@@ -97,3 +97,21 @@ def test_a_contract_closed_early_is_settled_then_and_not_carried_at_a_dead_price
     assert [str(t["day"].date()) for t in trades if t["action"] == "settle"] == ["2021-03-26", "2021-04-21"]
     # The next contract is still a full hedge, so nothing jumps.
     assert max(abs(b["ret"]) for b in book[60:]) < 0.02
+
+
+def test_changing_the_future_does_not_move_past_decisions(tmp_path, data, costs, monkeypatch):
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}, "carry_rule": {"min_days": 7, "min_volume_usd": {"um": 0, "cm": 0}}})
+    choice = {"roll_days": 7, "horizon": 60, "multiple": 1}
+    # Prices known at 07:00 on this day are untouched. Everything from the 07:00 bar on is changed.
+    day = T(2021, 3, 10, 8)
+    changed = study.load_days(build(tmp_path / "m", market(change_from=dt.datetime(2021, 3, 10, 7, tzinfo=dt.timezone.utc))))
+    moved = 0
+    for venue in ("um", "cm"):
+        for name in ("fixed", "settle", "volume", "carry"):
+            a = study.run(data, venue, name, costs, choice)["BTC"][0]
+            b = study.run(changed, venue, name, costs, choice)["BTC"][0]
+            past = [(x["held"], y["held"]) for x, y in zip(a, b) if x["day"] <= day]
+            assert len(past) > 60 and all(x == y for x, y in past), (venue, name)
+            moved += [x["held"] for x in a] != [y["held"] for y in b]
+            assert [x["value"] for x in a if x["day"] < day] == [y["value"] for y in b if y["day"] < day]
+    assert moved > 0      # the change was large enough to alter later decisions
