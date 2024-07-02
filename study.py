@@ -121,3 +121,39 @@ def ledger(book, trades, day):
     return {"day": str(day), "held_before": before["held"], "held_after": b["held"], "value_before": before["value"],
             "value_after": b["value"], **{p: b[p] for p in engine.PARTS},
             "trades": [{**t, "day": str(t["day"])} for t in trades if t["day"] == day]}
+
+
+def decompose(data, venue, coin, costs, choice, first, last):
+    """Split each hedge's basis income into time passing and the yield changing.
+
+    b = y * T, so b0 - b1 = y0 * (T0 - T1) + T1 * (y0 - y1), exactly.
+    """
+    days = live(data[venue, coin], first, last)
+    book, _ = run(data, venue, "fixed", costs, choice, first, last, [coin])[coin]
+    rows = []
+    prev = None
+    for d, b in zip(days, book):
+        table = {r["series"]: r for r in d["contracts"]}
+        if prev and prev["held"]:
+            now, old = table[prev["held"]], prev["table"][prev["held"]]
+            b0, b1 = np.log(old["price"] / prev["spot"]), np.log(now["price"] / d["spot"])
+            t0, t1 = old["days_to_expiry"] / 365, now["days_to_expiry"] / 365
+            y0, y1 = b0 / t0, (b1 / t1 if t1 > 0 else 0.0)
+            roll = y0 * (t0 - t1)
+            shift = t1 * (y0 - y1) if t1 > 0 else b0 - b1 - roll
+            funding = d["funding_rate"]
+            rows.append({"day": d["day"], "series": prev["held"], "basis_income": b0 - b1, "time": roll, "yield_change": shift, "funding": funding})
+        prev = {"held": b["held"], "table": table, "spot": d["spot"]}
+    return rows
+
+
+def by_contract(rows):
+    """Dated basis income against perpetual funding over identical days."""
+    out = {}
+    for r in rows:
+        e = out.setdefault(r["series"], {"first": str(r["day"].date()), "days": 0, "basis_income": 0.0, "time": 0.0, "yield_change": 0.0, "funding": 0.0})
+        for k in ("basis_income", "time", "yield_change", "funding"):
+            e[k] += r[k] * 100
+        e["days"] += 1
+        e["last"] = str(r["day"].date())
+    return out
