@@ -1,4 +1,23 @@
+"""Do two neighbouring contracts move together, and can the gap be traded?"""
+import math
+
 import numpy as np
+from statsmodels.tsa.stattools import coint
+
+import stats
+from warehouse import frame
+
+
+def overlap(con, venue, coin):
+    """Hourly log closes for each neighbouring pair of contracts while both traded."""
+    names = frame(con, f"SELECT series, expiry FROM contracts WHERE venue='{venue}' AND coin='{coin}' ORDER BY expiry")["series"].to_list()
+    for near, far in zip(names, names[1:]):
+        t = frame(con, f"""SELECT a.event_time, ln(a.close) AS near, ln(b.close) AS far FROM bars a JOIN bars b USING (event_time)
+                           JOIN contracts c ON c.series = a.series
+                           WHERE a.series='{near}' AND b.series='{far}' AND a.volume > 0 AND b.volume > 0
+                             AND a.event_time < c.expiry - INTERVAL 1 DAY ORDER BY 1""")
+        if len(t) >= 1000:
+            yield near, far, t["event_time"].to_list(), t["near"].to_numpy(), t["far"].to_numpy()
 
 
 def trade_gap(near, far, cost, window=720, enter=2.0, leave=0.5):
