@@ -76,3 +76,84 @@ def run(data, venue, name, costs, choice, first=None, last=None, coins=None):
             days = as_perpetual(days)
         out[coin] = engine.simulate(days, info_only(rule_named(name, v, coin, costs, choice)), costs, margin)
     return out
+
+
+def average(result):
+    """Equal-weight daily return across the coins with an open account that day."""
+    by_day = defaultdict(list)
+    for book, _ in result.values():
+        for b in book:
+            by_day[b["day"]].append(b["ret"])
+    return {d: float(np.mean(v)) for d, v in sorted(by_day.items())}
+
+
+def summarise(result, linear):
+    daily = np.array(list(average(result).values()))
+    parts = {p: float(np.mean([sum(b[p] for b in book) / (len(book) / 365) / book[0]["start_value"] * 100 for book, _ in result.values()]))
+             for p in engine.PARTS}
+    ratios = [b["margin_ratio"] for book, _ in result.values() for b in book if b["margin_ratio"] is not None]
+    actions = [t["action"] for _, ts in result.values() for t in ts]
+    wealth = np.cumprod(1 + daily)
+    return {"days": len(daily), "coins": len(result), "mean_pct_per_year": float(daily.mean() * 36500),
+            "vol_pct_per_year": float(daily.std(ddof=1) * np.sqrt(365) * 100),
+            "max_drawdown_pct": float((1 - wealth / np.maximum.accumulate(np.maximum(wealth, 1))).max() * 100),
+            "parts_pct_of_start_per_year": parts, "worst_margin_ratio": float(min(ratios)) if ratios else None,
+            "days_under_2pct_margin": sum(r < 0.02 for r in ratios) if linear else None,
+            "highest_margin_ratio": float(max(ratios)) if ratios else None,
+            "trades": {a: actions.count(a) for a in sorted(set(actions))},
+            "idle_days": int(sum(b["held"] is None for book, _ in result.values() for b in book))}
+
+
+def compare(a, b, block=20, reps=10_000):
+    """Paired daily difference a - b, in percent a year."""
+    ra, rb = average(a), average(b)
+    keys = sorted(ra.keys() & rb.keys())
+    if len(keys) != len(ra) or len(keys) != len(rb):
+        raise ValueError("the two strategies cover different days")
+    t = stats.mean_test([(ra[k] - rb[k]) * 100 for k in keys], block, reps)
+    return t
+
+
+def ledger(book, trades, day):
+    """The roll-day entries for one account, ready to check by hand."""
+    b = next(x for x in book if x["day"] == day)
+    before = book[book.index(b) - 1]
+    return {"day": str(day), "held_before": before["held"], "held_after": b["held"], "value_before": before["value"],
+            "value_after": b["value"], **{p: b[p] for p in engine.PARTS},
+            "trades": [{**t, "day": str(t["day"])} for t in trades if t["day"] == day]}
+
+
+def decompose(data, venue, coin, costs, choice, first, last):
+    """Split each hedge's basis income into time passing and the yield changing.
+
+    b = y * T, so b0 - b1 = y0 * (T0 - T1) + T1 * (y0 - y1), exactly.
+    """
+    days = live(data[venue, coin], first, last)
+    book, _ = run(data, venue, "fixed", costs, choice, first, last, [coin])[coin]
+    rows = []
+    prev = None
+    for d, b in zip(days, book):
+        table = {r["series"]: r for r in d["contracts"]}
+        if prev and prev["held"]:
+            now, old = table[prev["held"]], prev["table"][prev["held"]]
+            b0, b1 = np.log(old["price"] / prev["spot"]), np.log(now["price"] / d["spot"])
+            t0, t1 = old["days_to_expiry"] / 365, now["days_to_expiry"] / 365
+            y0, y1 = b0 / t0, (b1 / t1 if t1 > 0 else 0.0)
+            roll = y0 * (t0 - t1)
+            shift = t1 * (y0 - y1) if t1 > 0 else b0 - b1 - roll
+            funding = d["funding_rate"]
+            rows.append({"day": d["day"], "series": prev["held"], "basis_income": b0 - b1, "time": roll, "yield_change": shift, "funding": funding})
+        prev = {"held": b["held"], "table": table, "spot": d["spot"]}
+    return rows
+
+
+def by_contract(rows):
+    """Dated basis income against perpetual funding over identical days."""
+    out = {}
+    for r in rows:
+        e = out.setdefault(r["series"], {"first": str(r["day"].date()), "days": 0, "basis_income": 0.0, "time": 0.0, "yield_change": 0.0, "funding": 0.0})
+        for k in ("basis_income", "time", "yield_change", "funding"):
+            e[k] += r[k] * 100
+        e["days"] += 1
+        e["last"] = str(r["day"].date())
+    return out
