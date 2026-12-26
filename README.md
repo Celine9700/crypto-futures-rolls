@@ -79,4 +79,10 @@ python figures.py
 - Everything is on one exchange, and nothing here allows for the exchange failing.
 - While checking which data was available, I saw settlement prices for six dates in the test period. I had not seen any returns.
 
+## License
+
+Copyright 2026 Celine Sana. The [Apache License 2.0](LICENSE) covers the original source code, tests and build scripts, subject to the exclusions below. See [NOTICE](NOTICE) for attribution.
+
+The Apache license excludes documentation, reports, figures, data and third-party material. Third-party materials remain subject to their own terms.
+
 Celine Sana
