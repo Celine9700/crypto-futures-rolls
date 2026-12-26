@@ -58,7 +58,7 @@ python run.py develop
 python figures.py
 ~~~
 
-`run.py test` refuses to run while `reports/test.json` exists. `verify.py` rebuilds every test account from its list of trades and the raw files, without the database. The largest difference was less than a millionth of a dollar.
+`run.py test` refuses to run while `reports/test.json` exists. `verify.py` rebuilds every test account from its list of trades and the raw files, without the database. The largest difference was less than a millionth of a dollar. On a fresh copy, `verify.py` and `figures.py` need working files that only `run.py test` makes. Move `reports/test.json` aside, run `python run.py test`, then run them.
 
 | File | What's inside |
 |---|---|
