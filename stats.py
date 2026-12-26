@@ -85,6 +85,8 @@ def out_of_sample(x, y, horizon, first, step=30, start=None):
     ok = ~np.isnan(forecast)
     if start is not None:
         ok &= np.arange(len(y)) >= start
+    if not ok.any():
+        return {"n": 0, "r2_vs_zero": None, "r2_vs_mean": None}
     error = np.sum((y[ok] - forecast[ok]) ** 2)
     return {"n": int(ok.sum()), "r2_vs_zero": float(1 - error / np.sum(y[ok] ** 2)),
             "r2_vs_mean": float(1 - error / np.sum((y[ok] - average[ok]) ** 2))}

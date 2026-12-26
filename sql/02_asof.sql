@@ -1,7 +1,7 @@
 -- Point-in-time views. Each takes a moment and returns only what was visible then.
 
 CREATE OR REPLACE MACRO contracts_asof(ts) AS TABLE
-  SELECT * FROM contracts WHERE known_at <= ts AND expiry > ts;
+  SELECT * EXCLUDE (stopped_at) FROM contracts WHERE known_at <= ts AND expiry > ts AND (stopped_at IS NULL OR stopped_at > ts);
 
 CREATE OR REPLACE MACRO bars_asof(ts) AS TABLE
   SELECT * FROM bars WHERE known_at <= ts;

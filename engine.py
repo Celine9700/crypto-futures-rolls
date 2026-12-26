@@ -37,7 +37,7 @@ class Costs:
 class Margin:
     """Share of the account held as cash collateral for a USDT-margined short."""
     spot_share: float = 0.75
-    floor: float = 0.10
+    floor: float = 0.20
     ceiling: float = 0.60
     drift: float = 0.05   # coin-margined: allowed gap between coin value and short face
 
@@ -116,7 +116,8 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
                 held, short, last_price = None, 0.0, None
 
         # 3. Ask the rule, then trade at 08:00 if both sides printed a price in the last hour.
-        visible = [r for r in d["contracts"] if not r.get("is_expiry") and r["info_basis"] is not None]
+        # A contract with no trade in the last 24 hours has no basis. It can be kept but not entered.
+        visible = [r for r in d["contracts"] if not r.get("is_expiry") and (r["info_basis"] is not None or r["series"] == held)]
         want = rule(held, visible, d["day"])
         end = close_at_end and i == len(days) - 1
         if end:

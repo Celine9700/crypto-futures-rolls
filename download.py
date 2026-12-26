@@ -13,6 +13,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -109,6 +110,31 @@ def fetch(key):
     return key, "ok"
 
 
+def fill_gaps():
+    """Some monthly files lack whole days that exist as daily files. Only timestamps are read."""
+    series = {}
+    for path in RAW.rglob("*-1h-*.zip"):
+        if "monthly" in path.parts:
+            series.setdefault(path.parent, []).append(path)
+    keys = []
+    for folder, paths in series.items():
+        days = set()
+        for path in paths:
+            with zipfile.ZipFile(path) as z:
+                for line in z.read(z.namelist()[0]).splitlines():
+                    stamp = line.split(b",", 1)[0]
+                    if stamp.isdigit():
+                        t = int(stamp)
+                        days.add((t // 1000 if t > 10**14 else t) // 86_400_000)
+        for d in sorted(set(range(min(days), max(days))) - days):
+            day = dt.date(1970, 1, 1) + dt.timedelta(days=d)
+            symbol = folder.parent.name
+            if symbol[-6:].isdigit() and day > expiry_of(symbol):
+                continue
+            keys.append("data/" + folder.relative_to(RAW).as_posix().replace("/monthly/", "/daily/") + f"/{symbol}-1h-{day}.zip")
+    return keys
+
+
 def api_rows(url, key, start, end):
     rows, t = [], start
     while t < end:
@@ -150,6 +176,11 @@ if __name__ == "__main__":
     print(len(keys), "files wanted", flush=True)
     with ThreadPoolExecutor(16) as pool:
         results = list(pool.map(fetch, keys))
+        # A few daily index files were never published. The monthly file holds the same minutes.
+        absent = [k for k, status in results if status == "missing" and "/daily/" in k]
+        monthly = sorted({k[:-7].replace("/daily/", "/monthly/") + ".zip" for k in absent})
+        results = [r for r in results if r[0] not in absent] + list(pool.map(fetch, monthly))
+        results += list(pool.map(fetch, fill_gaps()))
     counts, problems = {}, [r for r in results if r[1] not in ("ok", "kept")]
     for _, status in results:
         counts[status] = counts.get(status, 0) + 1

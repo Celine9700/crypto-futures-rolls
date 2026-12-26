@@ -50,10 +50,14 @@ def stage(cutoff):
     """Write parquet staging files with rows strictly before cutoff (a UTC date)."""
     out = ROOT / "data" / f"stage_{cutoff}"
     out.mkdir(parents=True, exist_ok=True)
+    files = sorted(RAW.rglob("*.zip"))
+    note = out / "files.txt"
+    if note.exists() and note.read_text() == str(len(files)):
+        return out
     limit = int(dt.datetime.combine(cutoff, dt.time(), dt.timezone.utc).timestamp() * 1000)
     ms = pl.when(pl.col("raw_time") > 10**14).then(pl.col("raw_time") // 1000).otherwise(pl.col("raw_time"))
     groups = {}
-    for p in sorted(RAW.rglob("*.zip")):
+    for p in files:
         if "fundingRate" not in p.parts:
             groups.setdefault((*series_name(p), "1m" in p.parts), []).append(p)
     hourly, minute = [], []
@@ -78,6 +82,7 @@ def stage(cutoff):
             rows.append(pl.DataFrame({"series": [name] * len(j), "raw_time": [x["fundingTime"] for x in j],
                                       "rate": [float(x["fundingRate"]) for x in j]}))
     pl.concat(rows).filter(ms < limit).write_parquet(out / "funding.parquet")
+    note.write_text(str(len(files)))
     return out
 
 
@@ -85,6 +90,8 @@ def build(folder, first_day, last_day):
     """Build every table from staged parquet files and return the connection."""
     con = duckdb.connect()
     con.execute("SET memory_limit='600MB'; SET threads=2")
+    # DuckDB guesses the generated day list has one row and picks a loop join that runs for minutes.
+    con.execute("SET asof_loop_join_threshold=0")
     con.execute(f"SET temp_directory='{(ROOT / 'data' / 'tmp').as_posix()}'")
     folder = Path(folder).as_posix()
     con.execute(f"CREATE VIEW raw_bars AS SELECT * FROM read_parquet('{folder}/bars.parquet')")

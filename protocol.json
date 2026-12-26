@@ -1,6 +1,8 @@
 {
  "question": "Does the crypto futures curve tell you which contract to hold and when to roll, once costs are paid?",
- "status": "draft: design fixed, development choices not made yet",
+ "status": "frozen",
+ "choice": {"roll_days": 7, "horizon": 60, "multiple": 1},
+ "power_from": "2023-09-29",
  "data": {
   "source": "Binance public archive (monthly files, checksums verified), Binance public delivery-price and funding endpoints, FRED three-month bill rate",
   "usdt_margined": ["BTC", "ETH"],
@@ -11,10 +13,10 @@
  "dates": {"development_first": "2020-09-01", "development_last": "2024-12-31", "test_first": "2025-01-01", "test_last": "2026-11-30",
   "note": "USDT-margined dated contracts start in February 2021."},
  "timing": "A day ends at 08:00 UTC, the expiry time. Rules see bars complete by 07:00. Orders fill at the 08:00 price. A trade needs a print in the hour before 08:00 on every leg, otherwise it waits a day. If a position settled and nothing can be sold that day, the coin is sold too.",
- "settlement": "Average of one-minute index midpoints (open and close) over the 30 minutes before 08:00 UTC.",
+ "settlement": "Average of one-minute index midpoints (open and close) over the hour before 08:00 UTC, or the last 30 minutes for expiries from 2024-11-11, when Binance changed its rule.",
  "signals": "Basis is ln(future / reference), averaged over 24 hourly bars with volume. Reference is Binance spot for USDT-margined and the Binance index for coin-margined contracts. Yield is basis / days * 365.",
  "capital": "USDT-margined: 75% coin, 25% cash collateral, short the same number of coins. Coin-margined: the coin is the collateral, short dollar face equal to its value. Idle cash earns nothing.",
- "margin": {"spot_share": 0.75, "floor": 0.10, "ceiling": 0.60, "drift": 0.05},
+ "margin": {"spot_share": 0.75, "floor": 0.20, "ceiling": 0.60, "drift": 0.05},
  "rules": {
   "fixed": "nearest contract, roll N days before expiry",
   "settle": "nearest contract, held to settlement",
@@ -50,5 +52,12 @@
   "secondary_correction": "Holm across the seven secondary comparisons",
   "prediction": "Two coins, three predictors (level, slope, weekly change), three targets (spot return, hedged return, calendar spread change), 7 and 30 days: 36 tests. Newey-West with twice the horizon and a block bootstrap; Holm on the larger p-value. Forecasts refit every 30 days on returns already finished, first fit after 365 rows, scored against zero and against the running mean.",
   "pairs": "Engle-Granger on hourly log prices for each neighbouring pair of USDT-margined contracts, Holm across pairs. Trading uses a hedge ratio from the previous 720 hours, enters beyond 2 standard deviations, leaves inside 0.5, fills one hour later."},
+ "power": "On development days with two contracts (from 2023-09-29) the primary gap would need to be about 3.7% a year to be found with 80% power over the 699 test days. The useful amount is 0.5%. The test can rule out a large gain, not confirm a small one. This was known before the test was opened.",
+ "changed_during_development": [
+  "Delivery price window: 60 minutes before 11 November 2024 and 30 minutes after. The published prices showed my first version was wrong for every earlier expiry.",
+  "Contracts the exchange closed early (EOS, ETC and TRX in January 2021) are settled when they stopped trading.",
+  "Whole days missing from monthly files are filled from daily files.",
+  "The collateral floor moved from 10% to 20%, because collateral reached zero on some days with the lower floor."
+ ],
  "seen_before_commit": "While checking which endpoints answer, I saw the published settlement price levels of BTC for six test-period expiries. No basis, return or strategy result from the test period was seen."
 }

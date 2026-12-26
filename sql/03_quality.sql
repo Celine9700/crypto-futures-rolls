@@ -30,10 +30,12 @@ UNION ALL
 SELECT 'bars_after_expiry', r.series, count(*) FROM raw_bars r JOIN contracts c USING (series)
 WHERE to_utc(r.raw_time) >= c.expiry GROUP BY r.series
 UNION ALL
+SELECT 'stopped_early', series, count(stopped_at) FROM contracts GROUP BY series
+UNION ALL
 SELECT 'bad_ohlc', series, count(*) FILTER (WHERE NOT (low <= least(open, close) AND high >= greatest(open, close) AND low > 0))
 FROM bars GROUP BY series
 UNION ALL
-SELECT 'settlement_minutes_missing', series, 30 - minutes FROM settlement;
+SELECT 'settlement_minutes_missing', series, 60 - minutes FROM settlement;
 
 -- Missing-contract alarm. The expected calendar is worked out from the rule
 -- (last Friday of March, June, September and December), not from the files, so

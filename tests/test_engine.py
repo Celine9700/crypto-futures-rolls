@@ -72,7 +72,7 @@ def test_held_to_settlement_the_hedge_earns_the_opening_basis():
 def test_margin_is_restored_the_day_after_a_breach():
     path = [100.0, 130.0, 130.0, 130.0]
     book, trades = engine.simulate(days(path, {"A": path}), lambda *a: "A", FREE)
-    assert book[1]["margin_ratio"] < 0.10 and book[1]["held"] == "A"
+    assert book[1]["margin_ratio"] < engine.Margin().floor and book[1]["held"] == "A"
     assert [t["day"].day for t in trades if t["action"] == "resize"] == [3]
     assert book[2]["margin_ratio"] == pytest.approx(1 / 3)
 
@@ -135,3 +135,13 @@ def test_rules():
     # Extra yield 4.06% a year for 60 days is 66.7 bps, against a 12 bp cost of moving.
     assert rules.carry(lambda r: 0.0006, 60, 1, 7, 0)("A", far, None) == "B"
     assert rules.carry(lambda r: 0.0006, 60, 6, 7, 0)("A", far, None) == "A"
+
+
+def test_a_held_contract_that_stops_trading_is_kept(costs):
+    path = [100.0] * 5
+    market = days(path, {"A": path, "B": path})
+    for d in market[2:4]:
+        d["contracts"][1].update(info_basis=None, info_volume=0.0, can_trade=False)
+    rule = rules.carry(lambda r: 0.0006, 60, 1, 7, 0)
+    book, _ = engine.simulate(market, study.info_only(rule), costs)
+    assert [b["held"] for b in book] == ["B", "B", "B", "B", None]

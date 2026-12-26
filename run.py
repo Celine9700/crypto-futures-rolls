@@ -30,7 +30,7 @@ def quality(con):
 
 
 def settlements(con, first, last):
-    """Compare the 30-minute approximation with published prices and with naive alternatives."""
+    """Compare the approximation with published prices and with naive alternatives."""
     rows = frame(con, f"SELECT * FROM settlement WHERE event_time::DATE BETWEEN '{first}' AND '{last}' ORDER BY series").to_dicts()
     out = []
     for r in rows:
@@ -39,10 +39,10 @@ def settlements(con, first, last):
         day = r["event_time"].date()
         hit = [x["deliveryPrice"] for x in published if dt.datetime.fromtimestamp(x["deliveryTime"] / 1000, dt.timezone.utc).date() == day]
         if hit:
-            gap = {k: abs(r[k] / hit[0] - 1) * 1e4 for k in ("price", "price_60m", "last_index", "last_trade")}
+            gap = {k: abs(r[k] / hit[0] - 1) * 1e4 for k in ("price", "price_30m", "price_60m", "last_index", "last_trade")}
             out.append({"series": r["series"], "official": hit[0], **gap})
     summary = {k: {"median_bps": float(np.median([o[k] for o in out])), "max_bps": float(max(o[k] for o in out))}
-               for k in ("price", "price_60m", "last_index", "last_trade")} if out else {}
+               for k in ("price", "price_30m", "price_60m", "last_index", "last_trade")} if out else {}
     return {"settled_contracts": len(rows), "with_published_price": len(out), "absolute_gap": summary, "rows": out}
 
 
@@ -65,7 +65,7 @@ def compare_all(data, choice, first, last, blocks):
     costs = study.make_costs()
     done = {(v, n): study.run(data, v, n, costs, choice, first, last) for v in ("um", "cm") for n in NAMES}
     for (v, n), r in done.items():
-        out["strategies"][f"{v}:{n}"] = study.summarise(r) | {"by_coin_pct_per_year": {c: float(np.mean([b["ret"] for b in book]) * 36500) for c, (book, _) in r.items()}}
+        out["strategies"][f"{v}:{n}"] = study.summarise(r, v == "um") | {"by_coin_pct_per_year": {c: float(np.mean([b["ret"] for b in book]) * 36500) for c, (book, _) in r.items()}}
     primary = study.compare(done["um", "carry"], done["um", "fixed"])
     primary["other_blocks"] = {str(b): study.compare(done["um", "carry"], done["um", "fixed"], b) for b in blocks}
     primary["by_coin"] = {c: study.compare({c: done["um", "carry"][c]}, {c: done["um", "fixed"][c]}) for c in ("BTC", "ETH")}
@@ -136,9 +136,13 @@ def main():
     report["results"], done = compare_all(data, choice, first, last, P["statistics"]["block_checks"])
     report["curves"] = curves(con, data, done, choice, first, last)
     if mode == "develop":
-        t = report["results"]["primary"]
+        # Two USDT-margined contracts trade side by side only from late 2023, so the
+        # size of a detectable gap is judged on those days, not on the years without a choice.
+        choice_start = DAY(P["power_from"])
+        a, b = study.average(done["um", "carry"]), study.average(done["um", "fixed"])
+        t = stats.mean_test([(a[k] - b[k]) * 100 for k in a if k.date() >= choice_start])
         days = (DAY(d["test_last"]) - DAY(d["test_first"])).days + 1
-        report["power"] = {"test_days": days, "detectable_pct_per_year": stats.detectable(t["se"] / 365 * np.sqrt(t["n"]), days)}
+        report["power"] = {"from": str(choice_start), "mean": t["mean"], "low": t["low"], "high": t["high"], "n": t["n"], "test_days": days, "detectable_pct_per_year": stats.detectable(t["se"] / 365 * np.sqrt(t["n"]), days)}
     rows = []
     for coin in ("BTC", "ETH"):
         rows += predict.study(study.live(data["um", coin], None, last), coin, score_from=first if mode == "test" else None)

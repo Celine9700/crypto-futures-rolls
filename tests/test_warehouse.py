@@ -68,6 +68,25 @@ def test_quality_checks_find_planted_faults(tmp_path):
     assert con.execute("SELECT venue, coin, expiry FROM missing_contracts").fetchall() == [("cm", "BTC", T(2021, 6, 25, 8))]
 
 
+def test_a_contract_closed_early_is_settled_then_and_not_carried_at_a_dead_price(tmp_path, costs, monkeypatch):
+    bars, minute, fund = market()
+    stop = int(dt.datetime(2021, 4, 20, 10, tzinfo=dt.timezone.utc).timestamp() * 1000)
+    dead = (pl.col("series") == "cm:BTCUSD_210625") & (pl.col("raw_time") >= stop)
+    last = bars.filter((pl.col("series") == "cm:BTCUSD_210625") & (pl.col("raw_time") < stop))["close"][-1]
+    bars = bars.with_columns(volume=pl.when(dead).then(0.0).otherwise("volume")).with_columns(
+        [pl.when(dead).then(last).otherwise(c).alias(c) for c in ("open", "high", "low", "close")])
+    con = build(tmp_path / "m", (bars, minute, fund))
+    rows = con.execute("SELECT day, is_expiry, price FROM panel WHERE series='cm:BTCUSD_210625' ORDER BY day DESC LIMIT 2").fetchall()
+    index = con.execute("SELECT (open + close) / 2 FROM bars WHERE series='cm:BTCUSD:index' AND event_time=TIMESTAMP '2021-04-20 09:00:00'").fetchone()[0]
+    assert rows[0] == (T(2021, 4, 21, 8), True, pytest.approx(index)) and rows[1][:2] == (T(2021, 4, 20, 8), False)
+    assert con.execute("SELECT sum(n) FROM quality WHERE check_name='stopped_early'").fetchone()[0] == 1
+    monkeypatch.setattr(study, "PROTOCOL", {"margin": {}})
+    book, trades = study.run(study.load_days(con), "cm", "settle", costs, {})["BTC"]
+    assert [str(t["day"].date()) for t in trades if t["action"] == "settle"] == ["2021-03-26", "2021-04-21"]
+    # The next contract is still a full hedge, so nothing jumps.
+    assert max(abs(b["ret"]) for b in book[60:]) < 0.02
+
+
 def test_archive_symbols_expire_on_the_last_friday_of_a_quarter():
     symbols = json.loads((Path(__file__).parent / "fixtures" / "symbols.json").read_text())
     assert len(symbols) > 200
@@ -77,22 +96,23 @@ def test_archive_symbols_expire_on_the_last_friday_of_a_quarter():
         assert d.month in (3, 6, 9, 12) and d.weekday() == 4 and d.day + 7 > last, s
 
 
-def test_settlement_is_the_thirty_minute_average_and_not_the_last_price(con):
-    p = con.execute("SELECT price, price_60m, last_index, minutes FROM settlement WHERE series='um:BTCUSDT_210326'").fetchone()
-    base = p[2] / 1.0059
-    assert p[3] == 30
-    assert p[0] == pytest.approx(base * (1 + 0.0001 * np.mean(range(30, 60))))
-    assert p[1] == pytest.approx(base * (1 + 0.0001 * np.mean(range(60)))) and p[0] != p[2]
+def test_settlement_averages_the_index_and_is_not_the_last_price(con):
+    p = con.execute("SELECT price, price_30m, price_60m, last_index, minutes FROM settlement WHERE series='um:BTCUSDT_210326'").fetchone()
+    base = p[3] / 1.0059
+    assert p[4] == 60 and p[0] == p[2] != p[3]
+    assert p[1] == pytest.approx(base * (1 + 0.0001 * np.mean(range(30, 60))))
+    assert p[2] == pytest.approx(base * (1 + 0.0001 * np.mean(range(60))))
 
 
-def test_settlement_matches_a_published_delivery_price():
-    f = json.loads((Path(__file__).parent / "fixtures" / "settlement_241227.json").read_text())
-    assert len(f["closes"]) == 60
+@pytest.mark.parametrize("code, right, wrong", [("240927", slice(0, 60), slice(30, 60)), ("241227", slice(30, 60), slice(0, 60))])
+def test_settlement_window_matches_published_prices_on_both_sides_of_the_rule_change(code, right, wrong):
+    # Real BTCUSDT index minutes. The window was one hour until November 2024 and is 30 minutes since.
+    f = json.loads((Path(__file__).parent / "fixtures" / "settlement.json").read_text())[code]
     middle = (np.array(f["opens"]) + np.array(f["closes"])) / 2
-    half_hour, hour = middle[30:].mean(), middle.mean()
-    assert abs(half_hour / f["official"] - 1) < 1e-4
-    assert abs(hour / f["official"] - 1) > 40e-4            # a one-hour average would be wrong by more than 40 basis points
-    assert abs(f["closes"][-1] / f["official"] - 1) > 5e-4  # and so would the last index price
+    assert len(middle) == 60
+    assert abs(middle[right].mean() / f["official"] - 1) < 1e-4
+    assert abs(middle[wrong].mean() / f["official"] - 1) > 2e-4
+    assert abs(f["closes"][-1] / f["official"] - 1) > 5e-4
 
 
 def test_continuous_series(con):

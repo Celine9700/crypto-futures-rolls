@@ -58,6 +58,8 @@ def carry(cost_of, horizon, multiple, min_days, min_volume):
             # Entry cost is spread over the life of the contract.
             return max(good, key=lambda r: annual(r) - cost_of(r) / r["days_to_expiry"] * 365)["series"]
         now = next(r for r in rows if r["series"] == held)
+        if now["info_basis"] is None:
+            return held
         best, gain = held, 0.0
         for r in good:
             if r["series"] == held:

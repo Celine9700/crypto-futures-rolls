@@ -98,7 +98,7 @@ def average(result):
     return {d: float(np.mean(v)) for d, v in sorted(by_day.items())}
 
 
-def summarise(result):
+def summarise(result, linear):
     daily = np.array(list(average(result).values()))
     parts = {p: float(np.mean([sum(b[p] for b in book) / (len(book) / 365) / book[0]["start_value"] * 100 for book, _ in result.values()]))
              for p in engine.PARTS}
@@ -109,6 +109,7 @@ def summarise(result):
             "vol_pct_per_year": float(daily.std(ddof=1) * np.sqrt(365) * 100),
             "max_drawdown_pct": float((1 - wealth / np.maximum.accumulate(np.maximum(wealth, 1))).max() * 100),
             "parts_pct_of_start_per_year": parts, "worst_margin_ratio": float(min(ratios)) if ratios else None,
+            "days_under_2pct_margin": sum(r < 0.02 for r in ratios) if linear else None,
             "highest_margin_ratio": float(max(ratios)) if ratios else None,
             "trades": {a: actions.count(a) for a in sorted(set(actions))},
             "idle_days": int(sum(b["held"] is None for book, _ in result.values() for b in book))}
