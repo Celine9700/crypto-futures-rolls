@@ -1,0 +1,2546 @@
+{
+ "mode": "test",
+ "first": "2025-01-01",
+ "last": "2026-11-30",
+ "quality": {
+  "bars": 3453721,
+  "contracts": 272,
+  "checks": [
+   {
+    "check_name": "bad_ohlc",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_ohlc",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_ohlc",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_ohlc",
+    "kind": "spot",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_ohlc",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 1,
+    "series_affected": 1
+   },
+   {
+    "check_name": "bad_timestamp",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_timestamp",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_timestamp",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_timestamp",
+    "kind": "spot",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bad_timestamp",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "bars_after_expiry",
+    "kind": "cm dated",
+    "series": 214,
+    "rows": 3775,
+    "series_affected": 214
+   },
+   {
+    "check_name": "bars_after_expiry",
+    "kind": "um dated",
+    "series": 46,
+    "rows": 874,
+    "series_affected": 46
+   },
+   {
+    "check_name": "conflicting_rows",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "conflicting_rows",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "conflicting_rows",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "conflicting_rows",
+    "kind": "spot",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "conflicting_rows",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "duplicate_rows",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "duplicate_rows",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "duplicate_rows",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "duplicate_rows",
+    "kind": "spot",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "duplicate_rows",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "microsecond_rows",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "microsecond_rows",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "microsecond_rows",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "microsecond_rows",
+    "kind": "spot",
+    "series": 14,
+    "rows": 221571,
+    "series_affected": 14
+   },
+   {
+    "check_name": "microsecond_rows",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "missing_bars",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "missing_bars",
+    "kind": "index",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "missing_bars",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 24,
+    "series_affected": 1
+   },
+   {
+    "check_name": "missing_bars",
+    "kind": "spot",
+    "series": 14,
+    "rows": 299,
+    "series_affected": 14
+   },
+   {
+    "check_name": "missing_bars",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "settlement_minutes_missing",
+    "kind": "cm dated",
+    "series": 217,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "settlement_minutes_missing",
+    "kind": "um dated",
+    "series": 46,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "stale_price",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 434,
+    "series_affected": 2
+   },
+   {
+    "check_name": "stale_price",
+    "kind": "index",
+    "series": 14,
+    "rows": 4805,
+    "series_affected": 1
+   },
+   {
+    "check_name": "stale_price",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 384,
+    "series_affected": 1
+   },
+   {
+    "check_name": "stale_price",
+    "kind": "spot",
+    "series": 14,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "stale_price",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "stopped_early",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 3,
+    "series_affected": 3
+   },
+   {
+    "check_name": "stopped_early",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 0,
+    "series_affected": 0
+   },
+   {
+    "check_name": "zero_volume",
+    "kind": "cm dated",
+    "series": 222,
+    "rows": 16326,
+    "series_affected": 127
+   },
+   {
+    "check_name": "zero_volume",
+    "kind": "perpetual",
+    "series": 16,
+    "rows": 474,
+    "series_affected": 16
+   },
+   {
+    "check_name": "zero_volume",
+    "kind": "spot",
+    "series": 14,
+    "rows": 42,
+    "series_affected": 14
+   },
+   {
+    "check_name": "zero_volume",
+    "kind": "um dated",
+    "series": 50,
+    "rows": 7,
+    "series_affected": 7
+   }
+  ],
+  "missing_contracts": [],
+  "days_with_one_contract": [
+   [
+    "cm:ADA",
+    115,
+    "2020-09-01",
+    "2025-09-25"
+   ],
+   [
+    "cm:BCH",
+    109,
+    "2020-12-25",
+    "2025-09-25"
+   ],
+   [
+    "cm:BNB",
+    90,
+    "2020-12-25",
+    "2026-11-30"
+   ],
+   [
+    "cm:BTC",
+    91,
+    "2020-09-25",
+    "2026-11-30"
+   ],
+   [
+    "cm:DOT",
+    109,
+    "2020-12-25",
+    "2025-09-25"
+   ],
+   [
+    "cm:EOS",
+    18,
+    "2020-12-25",
+    "2021-01-11"
+   ],
+   [
+    "cm:ETC",
+    18,
+    "2020-12-25",
+    "2021-01-11"
+   ],
+   [
+    "cm:ETH",
+    91,
+    "2020-09-25",
+    "2026-11-30"
+   ],
+   [
+    "cm:FIL",
+    91,
+    "2020-12-25",
+    "2021-03-25"
+   ],
+   [
+    "cm:LINK",
+    115,
+    "2020-09-01",
+    "2025-09-25"
+   ],
+   [
+    "cm:LTC",
+    109,
+    "2020-12-25",
+    "2025-09-25"
+   ],
+   [
+    "cm:SOL",
+    75,
+    "2024-09-27",
+    "2026-11-30"
+   ],
+   [
+    "cm:TRX",
+    18,
+    "2020-12-25",
+    "2021-01-11"
+   ],
+   [
+    "cm:XRP",
+    90,
+    "2020-12-25",
+    "2026-11-30"
+   ],
+   [
+    "um:BTC",
+    884,
+    "2021-02-04",
+    "2026-09-25"
+   ],
+   [
+    "um:ETH",
+    883,
+    "2021-02-05",
+    "2026-09-25"
+   ]
+  ]
+ },
+ "settlement": {
+  "settled_contracts": 64,
+  "with_published_price": 57,
+  "absolute_gap": {
+   "price": {
+    "median_bps": 0.3386030611018942,
+    "max_bps": 5.716848555348264
+   },
+   "price_30m": {
+    "median_bps": 0.3386030611018942,
+    "max_bps": 5.716848555348264
+   },
+   "price_60m": {
+    "median_bps": 18.88944127919956,
+    "max_bps": 43.19898029157221
+   },
+   "last_index": {
+    "median_bps": 18.496247906270025,
+    "max_bps": 60.324348526908935
+   },
+   "last_trade": {
+    "median_bps": 21.864046286335093,
+    "max_bps": 415.49090201420614
+   }
+  },
+  "rows": [
+   {
+    "series": "cm:ADAUSD_250328",
+    "official": 0.70293,
+    "price": 0.9336728645359393,
+    "price_30m": 0.9336728645359393,
+    "price_60m": 20.0364059484337,
+    "last_index": 23.267039392258493,
+    "last_trade": 17.4981861636303
+   },
+   {
+    "series": "cm:ADAUSD_250627",
+    "official": 0.55505,
+    "price": 0.22185688977049978,
+    "price_30m": 0.22185688977049978,
+    "price_60m": 27.06893072696559,
+    "last_index": 16.77470498153477,
+    "last_trade": 35.13197009278546
+   },
+   {
+    "series": "cm:ADAUSD_250926",
+    "official": 0.7718,
+    "price": 0.8944070139071947,
+    "price_30m": 0.8944070139071947,
+    "price_60m": 31.565683035328362,
+    "last_index": 38.173879243326155,
+    "last_trade": 272.0912153407618
+   },
+   {
+    "series": "cm:BCHUSD_250328",
+    "official": 314.1,
+    "price": 0.4659384803118449,
+    "price_30m": 0.4659384803118449,
+    "price_60m": 8.102544659347455,
+    "last_index": 31.45166093600715,
+    "last_trade": 11.779687997452992
+   },
+   {
+    "series": "cm:BCHUSD_250627",
+    "official": 499.86,
+    "price": 0.3071262720233392,
+    "price_30m": 0.3071262720233392,
+    "price_60m": 36.488793373810054,
+    "last_index": 27.487461489217324,
+    "last_trade": 2.0005601568440223
+   },
+   {
+    "series": "cm:BCHUSD_250926",
+    "official": 543.73,
+    "price": 5.716848555348264,
+    "price_30m": 5.716848555348264,
+    "price_60m": 38.31263670234675,
+    "last_index": 35.08138947639239,
+    "last_trade": 35.86338807864075
+   },
+   {
+    "series": "cm:BNBUSD_250328",
+    "official": 629.108,
+    "price": 0.0060218012365442775,
+    "price_30m": 0.0060218012365442775,
+    "price_60m": 18.86858057360552,
+    "last_index": 13.629695855081891,
+    "last_trade": 5.9131341518470215
+   },
+   {
+    "series": "cm:BNBUSD_250627",
+    "official": 644.604,
+    "price": 0.18675317455585372,
+    "price_30m": 0.18675317455585372,
+    "price_60m": 15.56408027124645,
+    "last_index": 8.425453456696319,
+    "last_trade": 24.604253153874822
+   },
+   {
+    "series": "cm:BNBUSD_250926",
+    "official": 948.006,
+    "price": 4.805357511802333,
+    "price_30m": 4.805357511802333,
+    "price_60m": 3.4610334146967237,
+    "last_index": 24.56843216182225,
+    "last_trade": 21.371172756290413
+   },
+   {
+    "series": "cm:BNBUSD_251226",
+    "official": 841.784,
+    "price": 0.018352520758657676,
+    "price_30m": 0.018352520758657676,
+    "price_60m": 16.096229391981964,
+    "last_index": 17.030101902625326,
+    "last_trade": 19.31611909943509
+   },
+   {
+    "series": "cm:BNBUSD_260327",
+    "official": 628.369,
+    "price": 0.23310630112849395,
+    "price_30m": 0.23310630112849395,
+    "price_60m": 0.8388324853703111,
+    "last_index": 7.7961038816376504,
+    "last_trade": 11.760605631404575
+   },
+   {
+    "series": "cm:BNBUSD_260626",
+    "official": 568.424,
+    "price": 0.0940600619714349,
+    "price_30m": 0.0940600619714349,
+    "price_60m": 22.559215405226762,
+    "last_index": 3.4783939453642,
+    "last_trade": 18.366571432592018
+   },
+   {
+    "series": "cm:BTCUSD_250328",
+    "official": 85267.9,
+    "price": 0.31349844605621513,
+    "price_30m": 0.31349844605621513,
+    "price_60m": 26.651692867531995,
+    "last_index": 11.229629144143827,
+    "last_trade": 3.764605437686086
+   },
+   {
+    "series": "cm:BTCUSD_250627",
+    "official": 107103.4,
+    "price": 0.20880390684818728,
+    "price_30m": 0.20880390684818728,
+    "price_60m": 18.18177144873978,
+    "last_index": 14.529589405191112,
+    "last_trade": 18.99099374996438
+   },
+   {
+    "series": "cm:BTCUSD_250926",
+    "official": 109132.5,
+    "price": 0.058388922995478154,
+    "price_30m": 0.058388922995478154,
+    "price_60m": 19.345870847027324,
+    "last_index": 24.90603029253524,
+    "last_trade": 24.410693423131402
+   },
+   {
+    "series": "cm:BTCUSD_251226",
+    "official": 88771.8,
+    "price": 0.011020626593527538,
+    "price_30m": 0.011020626593527538,
+    "price_60m": 26.233221255989037,
+    "last_index": 40.90515006229478,
+    "last_trade": 24.985412034002064
+   },
+   {
+    "series": "cm:BTCUSD_260327",
+    "official": 68597.7,
+    "price": 0.20433805781205905,
+    "price_30m": 0.20433805781205905,
+    "price_60m": 11.250713045241056,
+    "last_index": 18.496247906270025,
+    "last_trade": 54.579089386378456
+   },
+   {
+    "series": "cm:BTCUSD_260626",
+    "official": 60510.3,
+    "price": 0.7234501308339691,
+    "price_30m": 0.7234501308339691,
+    "price_60m": 11.457807267607478,
+    "last_index": 11.972648892834004,
+    "last_trade": 21.864046286335093
+   },
+   {
+    "series": "cm:DOTUSD_250328",
+    "official": 4.332,
+    "price": 2.008722683903841,
+    "price_30m": 2.008722683903841,
+    "price_60m": 13.74344202061728,
+    "last_index": 50.43524930747889,
+    "last_trade": 212.37303785780148
+   },
+   {
+    "series": "cm:DOTUSD_250627",
+    "official": 3.299,
+    "price": 0.3929423057513759,
+    "price_30m": 0.3929423057513759,
+    "price_60m": 27.474378599572358,
+    "last_index": 9.324946953622737,
+    "last_trade": 139.4361927856924
+   },
+   {
+    "series": "cm:DOTUSD_250926",
+    "official": 3.817,
+    "price": 0.16269583442696245,
+    "price_30m": 0.16269583442696245,
+    "price_60m": 24.06772181468897,
+    "last_index": 46.631936075451904,
+    "last_trade": 28.818443804035088
+   },
+   {
+    "series": "cm:ETHUSD_250328",
+    "official": 1910.42,
+    "price": 0.148946032811903,
+    "price_30m": 0.148946032811903,
+    "price_60m": 14.674782315318158,
+    "last_index": 6.131789187718839,
+    "last_trade": 14.185362381047284
+   },
+   {
+    "series": "cm:ETHUSD_250627",
+    "official": 2441.89,
+    "price": 0.4581072536669062,
+    "price_30m": 0.4581072536669062,
+    "price_60m": 18.60376191460844,
+    "last_index": 4.862037970587707,
+    "last_trade": 7.739906383988915
+   },
+   {
+    "series": "cm:ETHUSD_250926",
+    "official": 3920.82,
+    "price": 0.4524485953594226,
+    "price_30m": 0.4524485953594226,
+    "price_60m": 16.356876908609763,
+    "last_index": 53.02816732214222,
+    "last_trade": 233.7776281492143
+   },
+   {
+    "series": "cm:ETHUSD_251226",
+    "official": 2964.98,
+    "price": 0.09566604271427082,
+    "price_30m": 0.09566604271427082,
+    "price_60m": 26.298423191444265,
+    "last_index": 34.77813391658757,
+    "last_trade": 4.384515241249165
+   },
+   {
+    "series": "cm:ETHUSD_260327",
+    "official": 2066.52,
+    "price": 0.11589776451770284,
+    "price_30m": 0.11589776451770284,
+    "price_60m": 3.663089501511063,
+    "last_index": 10.007763680003334,
+    "last_trade": 4.0648045990365755
+   },
+   {
+    "series": "cm:ETHUSD_260626",
+    "official": 1579.48,
+    "price": 0.3813283728393291,
+    "price_30m": 0.3813283728393291,
+    "price_60m": 18.88944127919956,
+    "last_index": 5.234165484844233,
+    "last_trade": 25.45141438954568
+   },
+   {
+    "series": "cm:LINKUSD_250328",
+    "official": 14.521,
+    "price": 0.8471387415931453,
+    "price_30m": 0.8471387415931453,
+    "price_60m": 25.997119401786062,
+    "last_index": 33.62541835961741,
+    "last_trade": 70.24309620549562
+   },
+   {
+    "series": "cm:LINKUSD_250627",
+    "official": 13.052,
+    "price": 0.1129289253243293,
+    "price_30m": 0.1129289253243293,
+    "price_60m": 33.21974078047241,
+    "last_index": 15.771054244559934,
+    "last_trade": 23.751149249156
+   },
+   {
+    "series": "cm:LINKUSD_250926",
+    "official": 20.296,
+    "price": 0.9644914433049045,
+    "price_30m": 0.9644914433049045,
+    "price_60m": 30.87268562770973,
+    "last_index": 36.804986204177496,
+    "last_trade": 23.649980291682304
+   },
+   {
+    "series": "cm:LTCUSD_250328",
+    "official": 88.6,
+    "price": 1.6641029157238307,
+    "price_30m": 1.6641029157238307,
+    "price_60m": 13.919884443189812,
+    "last_index": 25.35017832957065,
+    "last_trade": 12.415349887132665
+   },
+   {
+    "series": "cm:LTCUSD_250627",
+    "official": 84.82,
+    "price": 0.2038064725295996,
+    "price_30m": 0.2038064725295996,
+    "price_60m": 18.037067230605164,
+    "last_index": 11.85249705258018,
+    "last_trade": 29.474180617778956
+   },
+   {
+    "series": "cm:LTCUSD_250926",
+    "official": 102.77,
+    "price": 1.1315464305394762,
+    "price_30m": 1.1315464305394762,
+    "price_60m": 23.104938316953483,
+    "last_index": 31.56905517174291,
+    "last_trade": 415.49090201420614
+   },
+   {
+    "series": "cm:SOLUSD_250328",
+    "official": 131.974,
+    "price": 0.4060759947677184,
+    "price_30m": 0.4060759947677184,
+    "price_60m": 43.19898029157221,
+    "last_index": 29.28228363162311,
+    "last_trade": 52.586115446980884
+   },
+   {
+    "series": "cm:SOLUSD_250627",
+    "official": 140.828,
+    "price": 0.8839489069412121,
+    "price_30m": 0.8839489069412121,
+    "price_60m": 29.919361792396515,
+    "last_index": 31.07458743999758,
+    "last_trade": 58.795125969267616
+   },
+   {
+    "series": "cm:SOLUSD_250926",
+    "official": 195.402,
+    "price": 4.270929195541173,
+    "price_30m": 4.270929195541173,
+    "price_60m": 16.391400117878874,
+    "last_index": 54.354296271277306,
+    "last_trade": 28.76122045833651
+   },
+   {
+    "series": "cm:SOLUSD_251226",
+    "official": 122.955,
+    "price": 0.18438127770359358,
+    "price_30m": 0.18438127770359358,
+    "price_60m": 24.351677693739138,
+    "last_index": 26.301735594322917,
+    "last_trade": 62.21788459192412
+   },
+   {
+    "series": "cm:SOLUSD_260327",
+    "official": 85.9,
+    "price": 0.1992707993792031,
+    "price_30m": 0.1992707993792031,
+    "price_60m": 9.548693645711204,
+    "last_index": 4.614951105936793,
+    "last_trade": 2.3282887078013292
+   },
+   {
+    "series": "cm:SOLUSD_260626",
+    "official": 70.6,
+    "price": 0.6426828375816207,
+    "price_30m": 0.6426828375816207,
+    "price_60m": 16.80291810670309,
+    "last_index": 8.635379603398885,
+    "last_trade": 62.32294617563694
+   },
+   {
+    "series": "cm:XRPUSD_250328",
+    "official": 2.2334,
+    "price": 0.5332094564303169,
+    "price_30m": 0.5332094564303169,
+    "price_60m": 23.314260768334538,
+    "last_index": 60.324348526908935,
+    "last_trade": 15.223426166383058
+   },
+   {
+    "series": "cm:XRPUSD_250627",
+    "official": 2.0884,
+    "price": 0.4549343995408073,
+    "price_30m": 0.4549343995408073,
+    "price_60m": 25.771016088873555,
+    "last_index": 9.747510055545527,
+    "last_trade": 12.449722275427177
+   },
+   {
+    "series": "cm:XRPUSD_250926",
+    "official": 2.7483,
+    "price": 1.4239954396022547,
+    "price_30m": 1.4239954396022547,
+    "price_60m": 28.07558096520335,
+    "last_index": 31.453225630388992,
+    "last_trade": 4.730196848961032
+   },
+   {
+    "series": "cm:XRPUSD_251226",
+    "official": 1.8689,
+    "price": 0.6396106444084282,
+    "price_30m": 0.6396106444084282,
+    "price_60m": 25.47599612962914,
+    "last_index": 32.364331959976454,
+    "last_trade": 39.06040986676685
+   },
+   {
+    "series": "cm:XRPUSD_260327",
+    "official": 1.3585,
+    "price": 0.2286001717588526,
+    "price_30m": 0.2286001717588526,
+    "price_60m": 8.73131885658518,
+    "last_index": 3.792859771807322,
+    "last_trade": 36.06919396393127
+   },
+   {
+    "series": "cm:XRPUSD_260626",
+    "official": 1.0483,
+    "price": 0.43712995643652164,
+    "price_30m": 0.43712995643652164,
+    "price_60m": 10.453061305606415,
+    "last_index": 1.48650195554767,
+    "last_trade": 29.571687494038823
+   },
+   {
+    "series": "um:BTCUSDT_250328",
+    "official": 85302.8,
+    "price": 0.4847663374052402,
+    "price_30m": 0.4847663374052402,
+    "price_60m": 26.097798187887378,
+    "last_index": 10.22628930234526,
+    "last_trade": 6.049039421919256
+   },
+   {
+    "series": "um:BTCUSDT_250627",
+    "official": 107046.1,
+    "price": 0.22950189321635506,
+    "price_30m": 0.22950189321635506,
+    "price_60m": 18.40886539886455,
+    "last_index": 15.722746514819086,
+    "last_trade": 0.47643024827515035
+   },
+   {
+    "series": "um:BTCUSDT_250926",
+    "official": 109049.7,
+    "price": 0.11860367931992855,
+    "price_30m": 0.11860367931992855,
+    "price_60m": 20.013552888300534,
+    "last_index": 24.047112782521474,
+    "last_trade": 4.46585364287988
+   },
+   {
+    "series": "um:BTCUSDT_251226",
+    "official": 88832.7,
+    "price": 0.06171183560166327,
+    "price_30m": 0.06171183560166327,
+    "price_60m": 26.35610784112563,
+    "last_index": 40.8628902374919,
+    "last_trade": 12.574198465205022
+   },
+   {
+    "series": "um:BTCUSDT_260327",
+    "official": 68656.7,
+    "price": 0.19829703852614067,
+    "price_30m": 0.19829703852614067,
+    "price_60m": 9.908703757524062,
+    "last_index": 18.505683063706478,
+    "last_trade": 87.87197753460374
+   },
+   {
+    "series": "um:BTCUSDT_260626",
+    "official": 60608.3,
+    "price": 0.4815855205186903,
+    "price_30m": 0.4815855205186903,
+    "price_60m": 12.21216992878027,
+    "last_index": 11.38960089294816,
+    "last_trade": 152.96584791192114
+   },
+   {
+    "series": "um:ETHUSDT_250328",
+    "official": 1911.06,
+    "price": 0.10297202163389585,
+    "price_30m": 0.10297202163389585,
+    "price_60m": 14.405545149025478,
+    "last_index": 5.380957845383394,
+    "last_trade": 1.622136405974306
+   },
+   {
+    "series": "um:ETHUSDT_250627",
+    "official": 2441.06,
+    "price": 0.3386030611018942,
+    "price_30m": 0.3386030611018942,
+    "price_60m": 18.381668542903906,
+    "last_index": 4.309031609219804,
+    "last_trade": 3.8507861338921145
+   },
+   {
+    "series": "um:ETHUSDT_250926",
+    "official": 3917.96,
+    "price": 0.369012238510269,
+    "price_30m": 0.369012238510269,
+    "price_60m": 17.257487899524637,
+    "last_index": 51.95572826164563,
+    "last_trade": 2.450254724397638
+   },
+   {
+    "series": "um:ETHUSDT_251226",
+    "official": 2967.35,
+    "price": 0.08981469100000083,
+    "price_30m": 0.08981469100000083,
+    "price_60m": 26.205141146140587,
+    "last_index": 34.914873944764665,
+    "last_trade": 4.549513876016542
+   },
+   {
+    "series": "um:ETHUSDT_260327",
+    "official": 2068.29,
+    "price": 0.10136449273057124,
+    "price_30m": 0.10136449273057124,
+    "price_60m": 4.5932600336517915,
+    "last_index": 11.58354945389739,
+    "last_trade": 1.4504735796250223
+   },
+   {
+    "series": "um:ETHUSDT_260626",
+    "official": 1581.95,
+    "price": 0.356762124806842,
+    "price_30m": 0.356762124806842,
+    "price_60m": 19.416462020501733,
+    "last_index": 5.104092164733842,
+    "last_trade": 57.65036821644198
+   }
+  ]
+ },
+ "results": {
+  "strategies": {
+   "um:fixed": {
+    "days": 699,
+    "coins": 2,
+    "mean_pct_per_year": 3.225158330927109,
+    "vol_pct_per_year": 1.1286333260085497,
+    "max_drawdown_pct": 0.749281350613118,
+    "parts_pct_of_start_per_year": {
+     "spot": -11.411407666070296,
+     "futures": 15.379069242007045,
+     "funding": 0.0,
+     "fees": -0.5778431140786779,
+     "spread": -0.07001437902925751,
+     "delivery": 0.0
+    },
+    "worst_margin_ratio": -0.01140110718118875,
+    "days_under_2pct_margin": 1,
+    "highest_margin_ratio": 0.7200074552321153,
+    "trades": {
+     "buy": 19,
+     "buy back": 16,
+     "resize": 33,
+     "sell": 34
+    },
+    "idle_days": 2,
+    "by_coin_pct_per_year": {
+     "BTC": 3.5711686765678268,
+     "ETH": 2.879147985286391
+    }
+   },
+   "um:settle": {
+    "days": 699,
+    "coins": 2,
+    "mean_pct_per_year": 2.832412368397427,
+    "vol_pct_per_year": 1.1193328546347399,
+    "max_drawdown_pct": 0.7590022303172517,
+    "parts_pct_of_start_per_year": {
+     "spot": -11.395262427492618,
+     "futures": 14.886948611524996,
+     "funding": 0.0,
+     "fees": -0.42961894883132434,
+     "spread": -0.026499376454343145,
+     "delivery": -0.13208886157807026
+    },
+    "worst_margin_ratio": -0.011401107183840272,
+    "days_under_2pct_margin": 1,
+    "highest_margin_ratio": 0.7200074552321153,
+    "trades": {
+     "buy": 19,
+     "buy back": 2,
+     "resize": 33,
+     "sell": 34,
+     "settle": 14
+    },
+    "idle_days": 2,
+    "by_coin_pct_per_year": {
+     "BTC": 3.132498987043903,
+     "ETH": 2.5323257497509513
+    }
+   },
+   "um:volume": {
+    "days": 699,
+    "coins": 2,
+    "mean_pct_per_year": 3.587370570423703,
+    "vol_pct_per_year": 1.6002807755869188,
+    "max_drawdown_pct": 1.8029411606566015,
+    "parts_pct_of_start_per_year": {
+     "spot": -9.772379439097136,
+     "futures": 14.199730492035197,
+     "funding": 0.0,
+     "fees": -0.6107198374942977,
+     "spread": -0.08424738219263919,
+     "delivery": -0.028299236998957724
+    },
+    "worst_margin_ratio": -0.011401107183840272,
+    "days_under_2pct_margin": 1,
+    "highest_margin_ratio": 0.7713535089042713,
+    "trades": {
+     "buy": 20,
+     "buy back": 15,
+     "resize": 37,
+     "sell": 39,
+     "settle": 3
+    },
+    "idle_days": 2,
+    "by_coin_pct_per_year": {
+     "BTC": 4.411512855959097,
+     "ETH": 2.76322828488831
+    }
+   },
+   "um:carry": {
+    "days": 699,
+    "coins": 2,
+    "mean_pct_per_year": 3.900664244986873,
+    "vol_pct_per_year": 1.8151421871378706,
+    "max_drawdown_pct": 1.7294903703373943,
+    "parts_pct_of_start_per_year": {
+     "spot": -10.522908013956268,
+     "futures": 15.214381613495068,
+     "funding": 0.0,
+     "fees": -0.5589203841746613,
+     "spread": -0.06903879324282919,
+     "delivery": -0.029307321934157825
+    },
+    "worst_margin_ratio": -0.01570518961904499,
+    "days_under_2pct_margin": 1,
+    "highest_margin_ratio": 0.7642592963276101,
+    "trades": {
+     "buy": 20,
+     "buy back": 13,
+     "resize": 36,
+     "sell": 36,
+     "settle": 3
+    },
+    "idle_days": 2,
+    "by_coin_pct_per_year": {
+     "BTC": 4.59342236720533,
+     "ETH": 3.2079061227684162
+    }
+   },
+   "um:perp": {
+    "days": 699,
+    "coins": 2,
+    "mean_pct_per_year": 2.635635256753439,
+    "vol_pct_per_year": 0.2617758647748907,
+    "max_drawdown_pct": 0.41608195658031644,
+    "parts_pct_of_start_per_year": {
+     "spot": -11.892083148815015,
+     "futures": 11.87284514792292,
+     "funding": 3.014393719546206,
+     "fees": -0.28774323274692826,
+     "spread": -0.003836331623596319,
+     "delivery": 0.0
+    },
+    "worst_margin_ratio": -0.009154354810663734,
+    "days_under_2pct_margin": 1,
+    "highest_margin_ratio": 0.7146746660723794,
+    "trades": {
+     "buy": 19,
+     "buy back": 2,
+     "resize": 32,
+     "sell": 19
+    },
+    "idle_days": 2,
+    "by_coin_pct_per_year": {
+     "BTC": 2.9275792439665174,
+     "ETH": 2.343691269540361
+    }
+   },
+   "cm:fixed": {
+    "days": 699,
+    "coins": 10,
+    "mean_pct_per_year": 3.186494099940048,
+    "vol_pct_per_year": 2.794626058071268,
+    "max_drawdown_pct": 0.902994097150267,
+    "parts_pct_of_start_per_year": {
+     "spot": 6.585018763566724,
+     "futures": -1.5964269767256938,
+     "funding": 0.0,
+     "fees": -0.5777186449073786,
+     "spread": -0.22856389249065967,
+     "delivery": -0.03496396927766607
+    },
+    "worst_margin_ratio": 5.953745682019118e-07,
+    "days_under_2pct_margin": null,
+    "highest_margin_ratio": 0.05348250998349613,
+    "trades": {
+     "buy": 10,
+     "buy back": 50,
+     "resize": 1,
+     "sell": 65,
+     "settle": 5
+    },
+    "idle_days": 11,
+    "by_coin_pct_per_year": {
+     "ADA": 7.364735566968748,
+     "BCH": 7.038700454514445,
+     "BNB": 0.20167204295977975,
+     "BTC": 4.991780273676965,
+     "DOT": 3.9880691007123246,
+     "ETH": 4.023015777629712,
+     "LINK": 5.57820948992401,
+     "LTC": 7.29163807594665,
+     "SOL": 1.6802741558888545,
+     "XRP": 3.823499372722631
+    }
+   },
+   "cm:settle": {
+    "days": 699,
+    "coins": 10,
+    "mean_pct_per_year": 2.7526358591409616,
+    "vol_pct_per_year": 2.7946523568630295,
+    "max_drawdown_pct": 0.8913493073874457,
+    "parts_pct_of_start_per_year": {
+     "spot": 6.466923998461992,
+     "futures": -2.1296373087647735,
+     "funding": 0.0,
+     "fees": -0.46904830017167265,
+     "spread": -0.14995598633607748,
+     "delivery": -0.1968133297985806
+    },
+    "worst_margin_ratio": 9.608594699894724e-07,
+    "days_under_2pct_margin": null,
+    "highest_margin_ratio": 0.060569589946727564,
+    "trades": {
+     "buy": 12,
+     "buy back": 5,
+     "resize": 2,
+     "sell": 67,
+     "settle": 50
+    },
+    "idle_days": 13,
+    "by_coin_pct_per_year": {
+     "ADA": 7.675031923792747,
+     "BCH": 3.93963611152255,
+     "BNB": 0.11563219268240427,
+     "BTC": 4.3503700372056,
+     "DOT": 1.6609951630584994,
+     "ETH": 3.6234004119277077,
+     "LINK": 6.600415607354799,
+     "LTC": 7.2678570517389325,
+     "SOL": 0.8105238904210956,
+     "XRP": 3.834336275704358
+    }
+   },
+   "cm:volume": {
+    "days": 699,
+    "coins": 10,
+    "mean_pct_per_year": 4.3571493636522876,
+    "vol_pct_per_year": 3.5076643429770105,
+    "max_drawdown_pct": 1.2748758331056154,
+    "parts_pct_of_start_per_year": {
+     "spot": 6.123694400864613,
+     "futures": 0.9159584203276943,
+     "funding": 0.0,
+     "fees": -0.5287290597564523,
+     "spread": -0.1951725448767,
+     "delivery": -0.038040963312771583
+    },
+    "worst_margin_ratio": 9.831484721223305e-06,
+    "days_under_2pct_margin": null,
+    "highest_margin_ratio": 0.10194526064519516,
+    "trades": {
+     "buy": 10,
+     "buy back": 45,
+     "resize": 6,
+     "sell": 61,
+     "settle": 6
+    },
+    "idle_days": 13,
+    "by_coin_pct_per_year": {
+     "ADA": 9.919850991797956,
+     "BCH": 13.326119521793041,
+     "BNB": 0.33109709741507953,
+     "BTC": 6.666444183390307,
+     "DOT": 4.686591549943964,
+     "ETH": 4.3467635907859,
+     "LINK": 10.05617141523687,
+     "LTC": 11.234077315096537,
+     "SOL": 2.3101684875554787,
+     "XRP": 4.7190731331004
+    }
+   },
+   "cm:carry": {
+    "days": 699,
+    "coins": 10,
+    "mean_pct_per_year": 4.710464019371491,
+    "vol_pct_per_year": 3.4172304012922696,
+    "max_drawdown_pct": 1.1954200991342367,
+    "parts_pct_of_start_per_year": {
+     "spot": 7.010262514897751,
+     "futures": 1.018083731347247,
+     "funding": 0.0,
+     "fees": -1.027296672910056,
+     "spread": -0.44799097919912106,
+     "delivery": -0.10295061644001521
+    },
+    "worst_margin_ratio": 1.8829956094368328e-07,
+    "days_under_2pct_margin": null,
+    "highest_margin_ratio": 0.09908626428566158,
+    "trades": {
+     "buy": 12,
+     "buy back": 79,
+     "resize": 3,
+     "sell": 114,
+     "settle": 23
+    },
+    "idle_days": 13,
+    "by_coin_pct_per_year": {
+     "ADA": 11.73655217687269,
+     "BCH": 5.862543050962234,
+     "BNB": 2.6906070089428993,
+     "BTC": 6.424022544304685,
+     "DOT": 6.905976781177453,
+     "ETH": 6.3805565667753426,
+     "LINK": 9.092249030455207,
+     "LTC": 12.969526855968335,
+     "SOL": 2.522669960611441,
+     "XRP": 4.709463525507237
+    }
+   },
+   "cm:perp": {
+    "days": 699,
+    "coins": 10,
+    "mean_pct_per_year": 3.5139182181585875,
+    "vol_pct_per_year": 1.1004607660011385,
+    "max_drawdown_pct": 0.7127128969599217,
+    "parts_pct_of_start_per_year": {
+     "spot": 7.512637009673424,
+     "futures": -7.351003717044355,
+     "funding": 4.995105386237031,
+     "fees": -0.29029963132634135,
+     "spread": -0.0496176008168581,
+     "delivery": 0.0
+    },
+    "worst_margin_ratio": 1.1738344447564941e-06,
+    "days_under_2pct_margin": null,
+    "highest_margin_ratio": 0.051740093787353336,
+    "trades": {
+     "buy": 10,
+     "buy back": 10,
+     "resize": 8,
+     "sell": 20
+    },
+    "idle_days": 10,
+    "by_coin_pct_per_year": {
+     "ADA": 6.7165829625004445,
+     "BCH": 1.719965498537077,
+     "BNB": 2.4242440127262888,
+     "BTC": 4.043382889923486,
+     "DOT": 6.347742831633167,
+     "ETH": 3.949315753706437,
+     "LINK": 8.338934931929144,
+     "LTC": 8.601949341844325,
+     "SOL": 0.6285544820934398,
+     "XRP": 4.14724775094313
+    }
+   }
+  },
+  "secondary": [
+   {
+    "name": "um: volume minus fixed",
+    "mean": 0.3622122394965943,
+    "low": -0.8880606125891192,
+    "high": 1.4891086505507438,
+    "se": 0.6108679015460656,
+    "p": 0.5494450554944506,
+    "n": 699,
+    "holm_p": 1.0
+   },
+   {
+    "name": "um: settle minus fixed",
+    "mean": -0.39274596252968175,
+    "low": -0.9271327574739507,
+    "high": 0.10171316540119602,
+    "se": 0.26260880909194634,
+    "p": 0.13288671132886712,
+    "n": 699,
+    "holm_p": 0.7973202679732028
+   },
+   {
+    "name": "um: fixed minus perp",
+    "mean": 0.5895230741736698,
+    "low": -0.9900755179453758,
+    "high": 2.138825379925892,
+    "se": 0.8024093900371436,
+    "p": 0.4597540245975402,
+    "n": 699,
+    "holm_p": 1.0
+   },
+   {
+    "name": "um: carry minus perp",
+    "mean": 1.2650289882334336,
+    "low": -1.5714148673412227,
+    "high": 4.105540092091015,
+    "se": 1.428847944619874,
+    "p": 0.36896310368963103,
+    "n": 699,
+    "holm_p": 1.0
+   },
+   {
+    "name": "um: fixed minus cash",
+    "mean": -0.6864010396022187,
+    "low": -2.049577188655586,
+    "high": 0.7408607910703455,
+    "se": 0.7158540094267016,
+    "p": 0.3351664833516648,
+    "n": 699,
+    "holm_p": 1.0
+   },
+   {
+    "name": "cm: carry minus fixed",
+    "mean": 1.5239699194314418,
+    "low": 0.1747792186221573,
+    "high": 3.023333729060952,
+    "se": 0.7235424764310078,
+    "p": 0.034896510348965105,
+    "n": 699,
+    "holm_p": 0.24427557244275575
+   },
+   {
+    "name": "cm: fixed minus perp",
+    "mean": -0.3274241182185398,
+    "low": -2.855238423101411,
+    "high": 2.28669815944447,
+    "se": 1.3126715321237026,
+    "p": 0.8076192380761924,
+    "n": 699,
+    "holm_p": 1.0
+   }
+  ],
+  "sensitivity": {
+   "base": {
+    "carry": 3.900664244986873,
+    "fixed": 3.225158330927109,
+    "perp": 2.635635256753439,
+    "carry_minus_fixed": {
+     "mean": 0.6755059140597638,
+     "low": -0.8922067415140498,
+     "high": 2.2819907713033603,
+     "se": 0.8020939742723693,
+     "p": 0.39006099390060994,
+     "n": 699
+    }
+   },
+   "zero": {
+    "carry": 4.821686754268715,
+    "fixed": 3.8470852835765306,
+    "perp": 2.9193774432156125,
+    "carry_minus_fixed": {
+     "mean": 0.9746014706921851,
+     "low": -0.5449691842017831,
+     "high": 2.5712840833484676,
+     "se": 0.7966585243197555,
+     "p": 0.21937806219378062,
+     "n": 699
+    }
+   },
+   "maker": {
+    "carry": 4.302584616444778,
+    "fixed": 3.5097764947727756,
+    "perp": 2.695346284907366,
+    "carry_minus_fixed": {
+     "mean": 0.7928081216720029,
+     "low": -0.7589411318595457,
+     "high": 2.3724891109337927,
+     "se": 0.799757385506252,
+     "p": 0.31296870312968705,
+     "n": 699
+    }
+   },
+   "low_delivery_fee": {
+    "carry": 3.9197038028294595,
+    "fixed": 3.225158330927109,
+    "perp": 2.635635256753439,
+    "carry_minus_fixed": {
+     "mean": 0.6945454719023506,
+     "low": -0.8671799056232933,
+     "high": 2.2944130059288645,
+     "se": 0.8000474059273084,
+     "p": 0.37616238376162386,
+     "n": 699
+    }
+   },
+   "spread_x5": {
+    "carry": 2.73401380769399,
+    "fixed": 2.957390896644354,
+    "perp": 2.620705647441063,
+    "carry_minus_fixed": {
+     "mean": -0.22337708895036418,
+     "low": -1.250450350619776,
+     "high": 0.7391151673487909,
+     "se": 0.5022502259969204,
+     "p": 0.6474352564743525,
+     "n": 699
+    }
+   },
+   "double": {
+    "carry": 2.3646011159599434,
+    "fixed": 2.6037115843398615,
+    "perp": 2.352010547951142,
+    "carry_minus_fixed": {
+     "mean": -0.23911046837991867,
+     "low": -1.1140891680300131,
+     "high": 0.5832220927606341,
+     "se": 0.4277404726018049,
+     "p": 0.569043095690431,
+     "n": 699
+    }
+   }
+  },
+  "primary": {
+   "mean": 0.6755059140597638,
+   "low": -0.8922067415140498,
+   "high": 2.2819907713033603,
+   "se": 0.8020939742723693,
+   "p": 0.39006099390060994,
+   "n": 699,
+   "other_blocks": {
+    "5": {
+     "mean": 0.6755059140597638,
+     "low": -0.863407061463542,
+     "high": 2.206438682235098,
+     "se": 0.7895965513761236,
+     "p": 0.38916108389161086,
+     "n": 699
+    },
+    "60": {
+     "mean": 0.6755059140597638,
+     "low": -0.8210017466286202,
+     "high": 2.4841947626312955,
+     "se": 0.8388729079543178,
+     "p": 0.41275872412758724,
+     "n": 699
+    }
+   },
+   "by_coin": {
+    "BTC": {
+     "mean": 1.022253690637502,
+     "low": -0.3562207959329459,
+     "high": 2.456149873215679,
+     "se": 0.7133904344417165,
+     "p": 0.14978502149785022,
+     "n": 699
+    },
+    "ETH": {
+     "mean": 0.32875813748202576,
+     "low": -1.6072956509282206,
+     "high": 2.2790898632209533,
+     "se": 0.9779502041929593,
+     "p": 0.7314268573142686,
+     "n": 699
+    }
+   }
+  }
+ },
+ "curves": {
+  "contracts": {
+   "BTC": {
+    "um:BTCUSDT_250328": {
+     "first": "2025-01-02",
+     "days": 79,
+     "basis_income": 3.166182854414292,
+     "time": 1.9052243692702038,
+     "yield_change": 1.260958485144089,
+     "funding": 1.2162360000000003,
+     "last": "2025-03-21"
+    },
+    "um:BTCUSDT_250627": {
+     "first": "2025-03-22",
+     "days": 91,
+     "basis_income": 1.409508012913867,
+     "time": 1.2768744789249025,
+     "yield_change": 0.13263353398896433,
+     "funding": 0.8581969999999999,
+     "last": "2025-06-20"
+    },
+    "um:BTCUSDT_250926": {
+     "first": "2025-06-21",
+     "days": 91,
+     "basis_income": 1.2313493244324134,
+     "time": 1.6194729294978678,
+     "yield_change": -0.3881236050654542,
+     "funding": 1.7270390000000007,
+     "last": "2025-09-19"
+    },
+    "um:BTCUSDT_251226": {
+     "first": "2025-09-20",
+     "days": 91,
+     "basis_income": 1.7638106652696632,
+     "time": 1.3624769134591228,
+     "yield_change": 0.40133375181054043,
+     "funding": 1.0786389999999997,
+     "last": "2025-12-19"
+    },
+    "um:BTCUSDT_260327": {
+     "first": "2025-12-20",
+     "days": 91,
+     "basis_income": 1.0500256743403928,
+     "time": 0.9567315437623499,
+     "yield_change": 0.09329413057804273,
+     "funding": 0.5529779999999999,
+     "last": "2026-03-20"
+    },
+    "um:BTCUSDT_260626": {
+     "first": "2026-03-21",
+     "days": 91,
+     "basis_income": 0.6345930420856013,
+     "time": 0.4180156351310492,
+     "yield_change": 0.2165774069545523,
+     "funding": 0.11073199999999993,
+     "last": "2026-06-19"
+    },
+    "um:BTCUSDT_260925": {
+     "first": "2026-06-20",
+     "days": 91,
+     "basis_income": 0.720749914529574,
+     "time": 1.010147058147237,
+     "yield_change": -0.2893971436176632,
+     "funding": 1.6005360000000002,
+     "last": "2026-09-18"
+    },
+    "um:BTCUSDT_261225": {
+     "first": "2026-09-19",
+     "days": 73,
+     "basis_income": 1.0507105854923189,
+     "time": 1.0286196643459224,
+     "yield_change": 0.022090921146396277,
+     "funding": 1.0564920000000002,
+     "last": "2026-11-30"
+    }
+   },
+   "ETH": {
+    "um:ETHUSDT_250328": {
+     "first": "2025-01-02",
+     "days": 79,
+     "basis_income": 2.7985484488741412,
+     "time": 1.765804558309388,
+     "yield_change": 1.032743890564753,
+     "funding": 1.1763110000000006,
+     "last": "2025-03-21"
+    },
+    "um:ETHUSDT_250627": {
+     "first": "2025-03-22",
+     "days": 91,
+     "basis_income": 1.2179302561102556,
+     "time": 1.1706036452760917,
+     "yield_change": 0.047326610834164284,
+     "funding": 1.0637970000000003,
+     "last": "2025-06-20"
+    },
+    "um:ETHUSDT_250926": {
+     "first": "2025-06-21",
+     "days": 91,
+     "basis_income": 1.2368257072848594,
+     "time": 1.4741766052895975,
+     "yield_change": -0.23735089800473796,
+     "funding": 1.5434310000000004,
+     "last": "2025-09-19"
+    },
+    "um:ETHUSDT_251226": {
+     "first": "2025-09-20",
+     "days": 91,
+     "basis_income": 1.7552627338504925,
+     "time": 1.1565395551741309,
+     "yield_change": 0.5987231786763613,
+     "funding": 0.9750189999999999,
+     "last": "2025-12-19"
+    },
+    "um:ETHUSDT_260327": {
+     "first": "2025-12-20",
+     "days": 91,
+     "basis_income": 0.8296719589147181,
+     "time": 0.7265724613187692,
+     "yield_change": 0.10309949759594873,
+     "funding": 0.20413400000000012,
+     "last": "2026-03-20"
+    },
+    "um:ETHUSDT_260626": {
+     "first": "2026-03-21",
+     "days": 91,
+     "basis_income": 0.5052925564365061,
+     "time": 0.3945205702908737,
+     "yield_change": 0.11077198614563281,
+     "funding": 0.12683499999999998,
+     "last": "2026-06-19"
+    },
+    "um:ETHUSDT_260925": {
+     "first": "2026-06-20",
+     "days": 91,
+     "basis_income": 0.34979887612258415,
+     "time": 0.5808350895347272,
+     "yield_change": -0.23103621341214303,
+     "funding": 1.0355520000000005,
+     "last": "2026-09-18"
+    },
+    "um:ETHUSDT_261225": {
+     "first": "2026-09-19",
+     "days": 73,
+     "basis_income": 0.7293217590804423,
+     "time": 0.8126822771199553,
+     "yield_change": -0.08336051803951297,
+     "funding": 0.7811719999999996,
+     "last": "2026-11-30"
+    }
+   }
+  },
+  "decomposition": {
+   "BTC": {
+    "basis_income": 5.76623134214831,
+    "time": 5.008324278333247,
+    "yield_change": 0.7579070638150504,
+    "funding": 4.288409577363897
+   },
+   "ETH": {
+    "basis_income": 4.927318178060185,
+    "time": 4.226122046195469,
+    "yield_change": 0.7011961318647123,
+    "funding": 3.6114349785100295
+   }
+  },
+  "stitched": {
+   "BTC": {
+    "rolls": 7,
+    "sum_of_gaps_usd": 7387.799999999988,
+    "sum_of_log_gaps_pct": 8.056229855911567
+   },
+   "ETH": {
+    "rolls": 7,
+    "sum_of_gaps_usd": 196.83999999999992,
+    "sum_of_log_gaps_pct": 6.661364538914505
+   }
+  },
+  "curve_shape": {
+   "BTC": {
+    "share_above_spot": 1.0,
+    "mean_yield_pct": 5.249098503577939,
+    "q": [
+     1.8392150699166352,
+     5.008358284880038,
+     10.145298107496416
+    ]
+   },
+   "ETH": {
+    "share_above_spot": 1.0,
+    "mean_yield_pct": 4.513128744205416,
+    "q": [
+     1.458659614659013,
+     4.126900734071456,
+     9.541128494668703
+    ]
+   }
+  },
+  "roll_ledger": {
+   "day": "2026-03-20 08:00:00",
+   "held_before": "um:BTCUSDT_260327",
+   "held_after": "um:BTCUSDT_260626",
+   "value_before": 1056695.5565753966,
+   "value_after": 1055823.1433217293,
+   "spot": 7081.250282844606,
+   "futures": -7068.549732969548,
+   "funding": 0.0,
+   "fees": -758.878133222041,
+   "spread": -126.23567032039622,
+   "delivery": 0.0,
+   "trades": [
+    {
+     "day": "2026-03-20 08:00:00",
+     "series": "um:BTCUSDT_260327",
+     "action": "buy back",
+     "size": 10.67273098742189,
+     "price": 70900.1
+    },
+    {
+     "day": "2026-03-20 08:00:00",
+     "series": "um:BTCUSDT_260626",
+     "action": "sell",
+     "size": 10.67273098742189,
+     "price": 71308.7
+    }
+   ]
+  }
+ },
+ "prediction": [
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": -10.005672286812791,
+   "hac_t": -0.5612412643757007,
+   "hac_p": 0.5746330761300575,
+   "boot_p": 0.5940811837632474,
+   "low": -51.55826241699285,
+   "high": 25.297650412406654,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": -0.0188630206648428,
+   "r2_vs_mean": -0.004403203751783158,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": 108.53968709059534,
+   "hac_t": 1.4416154119764346,
+   "hac_p": 0.14941089818378123,
+   "boot_p": 0.1801639672065587,
+   "low": -43.836086756330296,
+   "high": 277.3172580784894,
+   "n": 643,
+   "oos_n": 643,
+   "r2_vs_zero": -0.08358349230341577,
+   "r2_vs_mean": -0.0039047967755223567,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": -22.33863290985586,
+   "hac_t": -0.46377979698184796,
+   "hac_p": 0.6428055193202719,
+   "boot_p": 0.6456708658268346,
+   "low": -115.05662475876508,
+   "high": 79.86548257906466,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": -0.011692564674685935,
+   "r2_vs_mean": -0.00019055706697068686,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": 3.659310881066485,
+   "hac_t": 6.788898677875613,
+   "hac_p": 1.1299275830253117e-11,
+   "boot_p": 0.0001999600079984003,
+   "low": 2.5647601773090942,
+   "high": 4.715622988817211,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": 0.45397325653351484,
+   "r2_vs_mean": 0.3066236984519385,
+   "holm_p": 0.007198560287942411
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": -6.478861984246925,
+   "hac_t": -2.546737411705495,
+   "hac_p": 0.010873521960039314,
+   "boot_p": 0.028794241151769647,
+   "low": -13.176069431606928,
+   "high": -2.158691865026967,
+   "n": 643,
+   "oos_n": 643,
+   "r2_vs_zero": 0.28412563844185146,
+   "r2_vs_mean": 0.22439433677754128,
+   "holm_p": 0.8350329934013198
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": 3.225096941383018,
+   "hac_t": 1.4967571313628842,
+   "hac_p": 0.13445646452344615,
+   "boot_p": 0.14237152569486103,
+   "low": -1.1878480074187956,
+   "high": 7.487708472358376,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": 0.18835609609176795,
+   "r2_vs_mean": 0.013227335342932744,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": -1.7486280937246272,
+   "hac_t": -2.4951775009428254,
+   "hac_p": 0.012589413640643593,
+   "boot_p": 0.022595480903819236,
+   "low": -3.429164062332214,
+   "high": -0.5153933626310536,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": -0.07016849280287074,
+   "r2_vs_mean": -0.014466406325704062,
+   "holm_p": 0.7004599080183963
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": -2.407377961097095,
+   "hac_t": -1.1764466520675694,
+   "hac_p": 0.23941643864466067,
+   "boot_p": 0.27734453109378127,
+   "low": -6.346009623498979,
+   "high": 2.2229955486984694,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": 0.028433805705937454,
+   "r2_vs_mean": 0.07900365945963805,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": -0.12373108405375025,
+   "hac_t": -0.05273177196563985,
+   "hac_p": 0.9579456238659064,
+   "boot_p": 0.9580083983203359,
+   "low": -5.232241064152728,
+   "high": 4.677037940698802,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": -0.09877526241857804,
+   "r2_vs_mean": -0.041584198490026036,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": -57.317806402947944,
+   "hac_t": -0.9192373903754145,
+   "hac_p": 0.3579714179196052,
+   "boot_p": 0.42391521695660866,
+   "low": -220.43364155811247,
+   "high": 94.20616381720349,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": -0.05702913328725545,
+   "r2_vs_mean": -0.015462278626092063,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": 208.78719108963043,
+   "hac_t": 0.9730452724308135,
+   "hac_p": 0.3305308019847256,
+   "boot_p": 0.34353129374125174,
+   "low": -376.8926967445643,
+   "high": 574.1682053740136,
+   "n": 620,
+   "oos_n": 620,
+   "r2_vs_zero": -0.3113695900396254,
+   "r2_vs_mean": -0.007187844285211797,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spot",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": 33.0627102697932,
+   "hac_t": 0.26563272391000226,
+   "hac_p": 0.7905220806912548,
+   "boot_p": 0.7906418716256749,
+   "low": -227.7599029047117,
+   "high": 301.9334492638261,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": -0.03665581904349757,
+   "r2_vs_mean": 0.00015832682610883442,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": 12.575343639020796,
+   "hac_t": 10.56101085342347,
+   "hac_p": 4.517703305488385e-26,
+   "boot_p": 0.0001999600079984003,
+   "low": 9.55481135178541,
+   "high": 15.44559615181201,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": 0.8429633553362137,
+   "r2_vs_mean": 0.7836647080103953,
+   "holm_p": 0.007198560287942411
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": -9.294041420972983,
+   "hac_t": -1.3784625471759326,
+   "hac_p": 0.16806052363290924,
+   "boot_p": 0.16136772645470907,
+   "low": -23.114357103212477,
+   "high": 2.964829370150915,
+   "n": 620,
+   "oos_n": 620,
+   "r2_vs_zero": 0.508688682591209,
+   "r2_vs_mean": 0.22050137529881075,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "hedged",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": 1.4911519661771326,
+   "hac_t": 0.3862881998694131,
+   "hac_p": 0.6992832387342699,
+   "boot_p": 0.7170565886822635,
+   "low": -6.206387772351717,
+   "high": 8.592953679912153,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": 0.2736444601265229,
+   "r2_vs_mean": -0.005224849585292901,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": -8.136107007450322,
+   "hac_t": -3.62972158964291,
+   "hac_p": 0.00028372707605681346,
+   "boot_p": 0.005398920215956809,
+   "low": -12.885520570969836,
+   "high": -1.8597822135185285,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -3.2993602861359728,
+   "r2_vs_mean": -2.06919901371394,
+   "holm_p": 0.17276544691061788
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": 5.566935070762395,
+   "hac_t": 0.5066629682226561,
+   "hac_p": 0.61239131823453,
+   "boot_p": 0.5914817036592681,
+   "low": -15.412911147615949,
+   "high": 25.25599694119603,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -0.21511897972089922,
+   "r2_vs_mean": 0.13255886320327692,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "BTC",
+   "target": "spread",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": 8.392687230373939,
+   "hac_t": 1.805467590298567,
+   "hac_p": 0.07100154267600302,
+   "boot_p": 0.08938212357528494,
+   "low": -1.083753193591805,
+   "high": 18.34744073967051,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -0.4855557510409414,
+   "r2_vs_mean": -0.060498758528033214,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": -42.0050947319425,
+   "hac_t": -1.7649303088686457,
+   "hac_p": 0.07757547908070754,
+   "boot_p": 0.10897820435912818,
+   "low": -91.85419438487486,
+   "high": 13.153146620057388,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": -0.010096769736846367,
+   "r2_vs_mean": -0.0006906002281905632,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": 183.60094758315492,
+   "hac_t": 2.009558125193251,
+   "hac_p": 0.04447797697917255,
+   "boot_p": 0.0623875224955009,
+   "low": 20.124793016313923,
+   "high": 400.93284979905553,
+   "n": 643,
+   "oos_n": 643,
+   "r2_vs_zero": -0.028756927531781162,
+   "r2_vs_mean": -0.0014493868913596497,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": -20.27436181259672,
+   "hac_t": -0.20412920296786954,
+   "hac_p": 0.838252534101438,
+   "boot_p": 0.8488302339532093,
+   "low": -200.83166879738283,
+   "high": 200.01018536272312,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": -0.008059254495905721,
+   "r2_vs_mean": 0.00026649716616800045,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": 3.6182694966637463,
+   "hac_t": 7.3138406290628275,
+   "hac_p": 2.5961303450434035e-13,
+   "boot_p": 0.0001999600079984003,
+   "low": 2.610467477000266,
+   "high": 4.51395689121754,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": 0.4282430656776376,
+   "r2_vs_mean": 0.38367192703164943,
+   "holm_p": 0.007198560287942411
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": -5.050740975401576,
+   "hac_t": -2.6672488319617615,
+   "hac_p": 0.007647502734899281,
+   "boot_p": 0.02579484103179364,
+   "low": -10.123920556139787,
+   "high": -1.8000933807161297,
+   "n": 643,
+   "oos_n": 643,
+   "r2_vs_zero": 0.17691867772993375,
+   "r2_vs_mean": 0.20136679284947057,
+   "holm_p": 0.7738452309538092
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": 3.4854772191095185,
+   "hac_t": 1.3975392006318712,
+   "hac_p": 0.1622514870380648,
+   "boot_p": 0.17356528694261147,
+   "low": -1.729772815156091,
+   "high": 8.077114666955588,
+   "n": 692,
+   "oos_n": 692,
+   "r2_vs_zero": 0.05595149234392127,
+   "r2_vs_mean": 0.011129103024272613,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "level",
+   "horizon": 7,
+   "slope_bps_per_point": -1.3318641479977729,
+   "hac_t": -1.8721636146165774,
+   "hac_p": 0.061183971230311725,
+   "boot_p": 0.0653869226154769,
+   "low": -2.9037042499379484,
+   "high": -0.0910193792835035,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": -0.06383835456464593,
+   "r2_vs_mean": -0.0010651825307199658,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "slope",
+   "horizon": 7,
+   "slope_bps_per_point": -2.0403370604468805,
+   "hac_t": -1.1854664793254466,
+   "hac_p": 0.23583306052965336,
+   "boot_p": 0.2579484103179364,
+   "low": -5.729695273518555,
+   "high": 1.381128487593761,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": 0.020620246314191903,
+   "r2_vs_mean": 0.07840982825666876,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "change",
+   "horizon": 7,
+   "slope_bps_per_point": -0.5066412719299341,
+   "hac_t": -0.21457843366785428,
+   "hac_p": 0.8300960097152279,
+   "boot_p": 0.8492301539692062,
+   "low": -4.982393411228567,
+   "high": 4.624034758641232,
+   "n": 636,
+   "oos_n": 636,
+   "r2_vs_zero": -0.08910221292652332,
+   "r2_vs_mean": -0.02483831392229585,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": -196.0285599517626,
+   "hac_t": -1.590695518634135,
+   "hac_p": 0.11167811595514743,
+   "boot_p": 0.16196760647870426,
+   "low": -452.0981807039755,
+   "high": 154.319530625106,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": -0.035898361538454715,
+   "r2_vs_mean": -0.005067725818024282,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": 220.37472841571218,
+   "hac_t": 0.7817340184695567,
+   "hac_p": 0.43437090489604635,
+   "boot_p": 0.45710857828434315,
+   "low": -318.823690879775,
+   "high": 866.2572025468145,
+   "n": 620,
+   "oos_n": 620,
+   "r2_vs_zero": -0.10800364529282547,
+   "r2_vs_mean": -0.01200532828109635,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spot",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": 287.4541250251872,
+   "hac_t": 1.15757866081038,
+   "hac_p": 0.24703602167297156,
+   "boot_p": 0.27034593081383723,
+   "low": -248.06560940173347,
+   "high": 783.7406440646553,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": -0.02946854691186962,
+   "r2_vs_mean": 0.00041095226922871486,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": 12.425107278321411,
+   "hac_t": 13.862374295228918,
+   "hac_p": 1.070730349172458e-43,
+   "boot_p": 0.0001999600079984003,
+   "low": 9.87420567965808,
+   "high": 14.51747341627894,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": 0.8377802631286504,
+   "r2_vs_mean": 0.8334493141067729,
+   "holm_p": 0.007198560287942411
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": -4.248924066342959,
+   "hac_t": -0.7728371152253747,
+   "hac_p": 0.4396187848762311,
+   "boot_p": 0.4323135372925415,
+   "low": -16.01996744729282,
+   "high": 4.907962755492105,
+   "n": 620,
+   "oos_n": 620,
+   "r2_vs_zero": 0.3967544482473352,
+   "r2_vs_mean": 0.21416229553411958,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "hedged",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": -0.06642614434939247,
+   "hac_t": -0.0163390563780374,
+   "hac_p": 0.986963899210384,
+   "boot_p": 0.9866026794641072,
+   "low": -9.08765768434176,
+   "high": 7.04871324683892,
+   "n": 669,
+   "oos_n": 669,
+   "r2_vs_zero": 0.04243805642940668,
+   "r2_vs_mean": -0.006870900821587478,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "level",
+   "horizon": 30,
+   "slope_bps_per_point": -6.557359222383934,
+   "hac_t": -2.846352984144078,
+   "hac_p": 0.004422314407420914,
+   "boot_p": 0.033193361327734455,
+   "low": -11.162737660808306,
+   "high": 0.23472672079521614,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -2.4472384596807135,
+   "r2_vs_mean": -1.4423061656335543,
+   "holm_p": 0.9294141171765647
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "slope",
+   "horizon": 30,
+   "slope_bps_per_point": 1.057037941261804,
+   "hac_t": 0.1895883893756367,
+   "hac_p": 0.8496316861348867,
+   "boot_p": 0.8704259148170366,
+   "low": -12.94028510376621,
+   "high": 12.451566951339672,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -0.4547240385551208,
+   "r2_vs_mean": -0.030645698060466353,
+   "holm_p": 1.0
+  },
+  {
+   "coin": "ETH",
+   "target": "spread",
+   "predictor": "change",
+   "horizon": 30,
+   "slope_bps_per_point": 7.094501518923283,
+   "hac_t": 1.3622510967817032,
+   "hac_p": 0.17311865518970537,
+   "boot_p": 0.1967606478704259,
+   "low": -1.9930495732638167,
+   "high": 17.42021719935307,
+   "n": 452,
+   "oos_n": 372,
+   "r2_vs_zero": -0.5481598734061393,
+   "r2_vs_mean": -0.09684329889858678,
+   "holm_p": 1.0
+  }
+ ],
+ "pairs": {
+  "pairs": [
+   {
+    "near": "um:BTCUSDT_250328",
+    "far": "um:BTCUSDT_250627",
+    "hours": 2048,
+    "beta": 1.0635825153428615,
+    "stat": -2.6520602765330374,
+    "p": 0.21729223257698377,
+    "trades": 1,
+    "gross_bps": -163.71301979403867,
+    "net_bps": -187.6510356207428,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_250627",
+    "far": "um:BTCUSDT_250926",
+    "hours": 2160,
+    "beta": 1.0012802042707265,
+    "stat": -1.881157846859292,
+    "p": 0.5895319462086822,
+    "trades": 5,
+    "gross_bps": 40.04830478615942,
+    "net_bps": -80.42380034006379,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_250926",
+    "far": "um:BTCUSDT_251226",
+    "hours": 2160,
+    "beta": 1.0329124042613371,
+    "stat": -3.5803204357504526,
+    "p": 0.025908903330910605,
+    "trades": 7,
+    "gross_bps": 93.02872060381125,
+    "net_bps": -78.24448875079638,
+    "holm_p": 0.36272464663274845
+   },
+   {
+    "near": "um:BTCUSDT_251226",
+    "far": "um:BTCUSDT_260327",
+    "hours": 2160,
+    "beta": 1.02736022888955,
+    "stat": -2.8622649782651033,
+    "p": 0.1466749900487806,
+    "trades": 1,
+    "gross_bps": -19.866757908496567,
+    "net_bps": -44.03856865250145,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_260327",
+    "far": "um:BTCUSDT_260626",
+    "hours": 2160,
+    "beta": 1.01687273525424,
+    "stat": -1.414668149390561,
+    "p": 0.7924411883359965,
+    "trades": 17,
+    "gross_bps": 81.5552347033044,
+    "net_bps": -329.8428515580683,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_260626",
+    "far": "um:BTCUSDT_260925",
+    "hours": 2160,
+    "beta": 0.9903319944045672,
+    "stat": -2.403158949413457,
+    "p": 0.32336028600020683,
+    "trades": 8,
+    "gross_bps": 7.822416955344954,
+    "net_bps": -183.5495045700725,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_260925",
+    "far": "um:BTCUSDT_261225",
+    "hours": 2160,
+    "beta": 1.0074808568286655,
+    "stat": -2.6750315595666345,
+    "p": 0.20868702604260786,
+    "trades": 24,
+    "gross_bps": 26.816058328574282,
+    "net_bps": -549.8712864128123,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:BTCUSDT_261225",
+    "far": "um:BTCUSDT_270326",
+    "hours": 1600,
+    "beta": 1.0001626154099166,
+    "stat": -2.4690806193855956,
+    "p": 0.29287297823673236,
+    "trades": 48,
+    "gross_bps": -48.73198116601213,
+    "net_bps": -1199.0874369208857,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_250328",
+    "far": "um:ETHUSDT_250627",
+    "hours": 2048,
+    "beta": 1.0290204596137924,
+    "stat": -3.7113871407290726,
+    "p": 0.017716781755309895,
+    "trades": 1,
+    "gross_bps": -144.8728756406059,
+    "net_bps": -168.941552202378,
+    "holm_p": 0.2834685080849583
+   },
+   {
+    "near": "um:ETHUSDT_250627",
+    "far": "um:ETHUSDT_250926",
+    "hours": 2160,
+    "beta": 1.0015255009217732,
+    "stat": -1.346650127582822,
+    "p": 0.8152146542079746,
+    "trades": 3,
+    "gross_bps": 25.89861629882214,
+    "net_bps": -45.986448222958415,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_250926",
+    "far": "um:ETHUSDT_251226",
+    "hours": 2160,
+    "beta": 1.0063155185987995,
+    "stat": -2.9759979081558465,
+    "p": 0.1160215869293254,
+    "trades": 9,
+    "gross_bps": 126.62360339775013,
+    "net_bps": -90.85519171279815,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_251226",
+    "far": "um:ETHUSDT_260327",
+    "hours": 2160,
+    "beta": 1.0139015325750973,
+    "stat": -2.402054558883292,
+    "p": 0.3238825084930522,
+    "trades": 10,
+    "gross_bps": 111.8475374654289,
+    "net_bps": -129.78362609905017,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_260327",
+    "far": "um:ETHUSDT_260626",
+    "hours": 2160,
+    "beta": 1.007373245245017,
+    "stat": -1.75125290862994,
+    "p": 0.653083860730755,
+    "trades": 36,
+    "gross_bps": 142.07997200939346,
+    "net_bps": -723.5607570240694,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_260626",
+    "far": "um:ETHUSDT_260925",
+    "hours": 2160,
+    "beta": 1.0077717111041247,
+    "stat": -2.6063308301110655,
+    "p": 0.2342867096096547,
+    "trades": 1,
+    "gross_bps": -86.49507784098454,
+    "net_bps": -110.31236430668949,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_260925",
+    "far": "um:ETHUSDT_261225",
+    "hours": 2159,
+    "beta": 0.9992476300626251,
+    "stat": -2.0350422230182974,
+    "p": 0.5103211764782,
+    "trades": 57,
+    "gross_bps": -20.06756021217637,
+    "net_bps": -1386.5843008428806,
+    "holm_p": 1.0
+   },
+   {
+    "near": "um:ETHUSDT_261225",
+    "far": "um:ETHUSDT_270326",
+    "hours": 1600,
+    "beta": 1.0032643558487204,
+    "stat": -3.6507031525765243,
+    "p": 0.021175775860687016,
+    "trades": 40,
+    "gross_bps": 41.01749185184961,
+    "net_bps": -920.4889073523561,
+    "holm_p": 0.3176366379103052
+   }
+  ],
+  "rejected_after_holm": 0,
+  "trades": 268,
+  "mean_gross_bps": 0.7947413576049419,
+  "mean_net_bps": -23.24336612160121,
+  "net_se_bps": 1.070083938817076,
+  "median_hours": 4.0
+ }
+}
