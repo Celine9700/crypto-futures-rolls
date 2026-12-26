@@ -79,7 +79,8 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
             notional = size / row["price"] * spot if inverse else size * row["price"]
             pay(notional * costs.futures_fee, "fees")
             pay(notional * costs.half(venue, coin, kind_of(row)), "spread")
-            trades.append({"day": d["day"], "series": row["series"], "action": action, "size": size, "price": row["price"]})
+            trades.append({"day": d["day"], "series": row["series"], "action": action, "size": size, "price": row["price"],
+                           "short_after": 0.0 if action == "buy back" else size if action == "sell" else None})
 
         def trade_spot(quantity):
             nonlocal cash, coins
@@ -112,7 +113,7 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
             if row.get("is_expiry"):
                 notional = short / row["price"] * spot if inverse else short * row["price"]
                 pay(notional * costs.delivery_fee, "delivery")
-                trades.append({"day": d["day"], "series": held, "action": "settle", "size": short, "price": row["price"]})
+                trades.append({"day": d["day"], "series": held, "action": "settle", "size": short, "price": row["price"], "short_after": 0.0})
                 held, short, last_price = None, 0.0, None
 
         # 3. Ask the rule, then trade at 08:00 if both sides printed a price in the last hour.
@@ -159,6 +160,7 @@ def simulate(days, rule, costs, margin=Margin(), capital=1_000_000.0, close_at_e
                 new = margin.spot_share * (cash + coins * spot) / spot
                 trade_spot(new - coins)
             trade_future(row, abs(new - short), "resize")
+            trades[-1]["short_after"] = float(new)
             short = coins if not inverse else new
             resize = False
 

@@ -1,0 +1,105 @@
+{
+ "um:fixed": {
+  "accounts": 2,
+  "largest_gap_usd": 6.984919309616089e-10,
+  "largest_daily_difference_from_saved_run": 4.996789295264731e-10,
+  "effect_of_published_settlement_pct_per_year": -1.2157823309536824e-14,
+  "share_of_days_in_later_contract": 0.03008595988538682,
+  "mean_days_to_expiry": 53.2621776504298
+ },
+ "um:settle": {
+  "accounts": 2,
+  "largest_gap_usd": 4.656612873077393e-10,
+  "largest_daily_difference_from_saved_run": 4.991405234418917e-10,
+  "effect_of_published_settlement_pct_per_year": -0.0025092110897470847,
+  "share_of_days_in_later_contract": 0.0,
+  "mean_days_to_expiry": 46.873925501432666
+ },
+ "um:volume": {
+  "accounts": 2,
+  "largest_gap_usd": 6.984919309616089e-10,
+  "largest_daily_difference_from_saved_run": 4.991175636312982e-10,
+  "effect_of_published_settlement_pct_per_year": -0.0012867468722078527,
+  "share_of_days_in_later_contract": 0.6045845272206304,
+  "mean_days_to_expiry": 104.7593123209169
+ },
+ "um:carry": {
+  "accounts": 2,
+  "largest_gap_usd": 2.3283064365386963e-10,
+  "largest_daily_difference_from_saved_run": 4.997195497029663e-10,
+  "effect_of_published_settlement_pct_per_year": -0.0001996437808180972,
+  "share_of_days_in_later_contract": 0.6153295128939829,
+  "mean_days_to_expiry": 105.73710601719198
+ },
+ "cm:fixed": {
+  "accounts": 10,
+  "largest_gap_usd": 1.3969838619232178e-09,
+  "largest_daily_difference_from_saved_run": 4.99675388630598e-10,
+  "effect_of_published_settlement_pct_per_year": 0.011897878423001064,
+  "share_of_days_in_later_contract": 0.026506523089666598,
+  "mean_days_to_expiry": 52.18595982605094
+ },
+ "cm:settle": {
+  "accounts": 10,
+  "largest_gap_usd": 2.561137080192566e-09,
+  "largest_daily_difference_from_saved_run": 4.992145696391254e-10,
+  "effect_of_published_settlement_pct_per_year": 0.018801889090544057,
+  "share_of_days_in_later_contract": 0.0,
+  "mean_days_to_expiry": 46.3822249844624
+ },
+ "cm:volume": {
+  "accounts": 10,
+  "largest_gap_usd": 2.7939677238464355e-09,
+  "largest_daily_difference_from_saved_run": 4.970926170688728e-10,
+  "effect_of_published_settlement_pct_per_year": 0.012362272681177237,
+  "share_of_days_in_later_contract": 0.6070022788481458,
+  "mean_days_to_expiry": 104.93950694012844
+ },
+ "cm:carry": {
+  "accounts": 10,
+  "largest_gap_usd": 2.561137080192566e-09,
+  "largest_daily_difference_from_saved_run": 4.987451038100665e-10,
+  "effect_of_published_settlement_pct_per_year": 0.011230620051415747,
+  "share_of_days_in_later_contract": 0.4572198052620675,
+  "mean_days_to_expiry": 90.02527449761757
+ },
+ "stale_series": [
+  [
+   "cm:BCHUSD_250627",
+   226
+  ],
+  [
+   "cm:BCHUSD:perp",
+   384
+  ],
+  [
+   "cm:BCHUSD_250926",
+   208
+  ],
+  [
+   "cm:EOSUSD:index",
+   4805
+  ]
+ ],
+ "median_daily_volume_usd": {
+  "cm:ADA": 339665.0,
+  "cm:BCH": 27335.0,
+  "cm:BNB": 268800.0,
+  "cm:BTC": 26342900.0,
+  "cm:DOT": 74720.0,
+  "cm:ETH": 7143670.0,
+  "cm:LINK": 139355.0,
+  "cm:LTC": 296295.0,
+  "cm:SOL": 387640.0,
+  "cm:XRP": 406980.0,
+  "um:BTC": 14887067.4798,
+  "um:ETH": 8679320.06274
+ },
+ "days_with_collateral_under_5pct": [
+  [
+   "ETH",
+   "2025-05-09 08:00:00",
+   -0.01140110718118875
+  ]
+ ]
+}
