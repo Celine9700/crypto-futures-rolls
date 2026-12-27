@@ -2,7 +2,9 @@
 -- and a known_at time (the first moment a trader could have seen it).
 -- All timestamps are UTC.
 
-CREATE OR REPLACE MACRO to_utc(raw) AS make_timestamp(raw * 1000);
+-- Archive files mix milliseconds and, for spot from 2025, microseconds.
+CREATE OR REPLACE MACRO to_utc(raw) AS
+  make_timestamp(CASE WHEN raw > 100000000000000 THEN raw ELSE raw * 1000 END);
 
 CREATE OR REPLACE TABLE contracts AS
 WITH listed AS (
@@ -44,12 +46,17 @@ SELECT DISTINCT series, date_trunc('hour', to_utc(raw_time)) AS event_time,
        date_trunc('hour', to_utc(raw_time)) AS known_at, rate
 FROM raw_funding;
 
--- Approximate the last hour of the index with minute midpoints.
+-- Delivery price: average index over the last hour before 08:00 UTC, and over
+-- the last 30 minutes for expiries from 11 November 2024, when Binance changed
+-- the rule. Binance samples every second; here each minute counts as the middle
+-- of its open and close. The other columns are kept for comparison only.
 CREATE OR REPLACE TABLE settlement AS
-SELECT series, event_time, event_time AS known_at, price_60m AS price,
+SELECT series, event_time, event_time AS known_at,
+       CASE WHEN event_time >= TIMESTAMP '2024-11-11' THEN price_30m ELSE price_60m END AS price,
        * EXCLUDE (series, event_time)
 FROM (
   SELECT c.series, c.expiry AS event_time,
+         avg((m.open + m.close) / 2) FILTER (WHERE to_utc(m.raw_time) >= c.expiry - INTERVAL 30 MINUTE) AS price_30m,
          avg((m.open + m.close) / 2) AS price_60m,
          count(*) AS minutes,
          arg_max(m.close, m.raw_time) AS last_index,

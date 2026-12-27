@@ -22,7 +22,9 @@ UNION ALL
 -- Same hour, different prices: a real conflict that nothing should hide.
 SELECT 'conflicting_rows', series, count(*) - count(DISTINCT event_time) FROM bars GROUP BY series
 UNION ALL
-SELECT 'bad_timestamp', series, count(*) FILTER (WHERE to_utc(raw_time) NOT BETWEEN TIMESTAMP '2020-01-01' AND current_date + INTERVAL 1 DAY
+SELECT 'microsecond_rows', series, count(*) FILTER (WHERE raw_time > 100000000000000) FROM raw_bars GROUP BY series
+UNION ALL
+SELECT 'bad_timestamp', series, count(*) FILTER (WHERE to_utc(raw_time) NOT BETWEEN TIMESTAMP '2020-01-01' AND TIMESTAMP '2027-01-01'
        OR minute(to_utc(raw_time)) <> 0) FROM raw_bars GROUP BY series
 UNION ALL
 SELECT 'bars_after_expiry', r.series, count(*) FROM raw_bars r JOIN contracts c USING (series)
@@ -40,7 +42,7 @@ SELECT 'settlement_minutes_missing', series, 60 - minutes FROM settlement;
 -- a quarter missing for every coin still raises it.
 CREATE OR REPLACE VIEW missing_contracts AS
 WITH span AS (SELECT venue, coin, min(expiry) AS a, max(expiry) AS b FROM contracts GROUP BY ALL),
-     quarters AS (SELECT unnest(generate_series(DATE '2020-03-01', current_date, INTERVAL 3 MONTH)) AS m),
+     quarters AS (SELECT unnest(generate_series(DATE '2020-03-01', DATE '2027-12-01', INTERVAL 3 MONTH)) AS m),
      dates AS (SELECT last_day(m) - CAST((isodow(last_day(m)) + 2) % 7 AS INTEGER) + INTERVAL 8 HOUR AS expiry FROM quarters)
 SELECT s.venue, s.coin, d.expiry FROM span s JOIN dates d ON d.expiry BETWEEN s.a AND s.b
 ANTI JOIN contracts c ON c.venue = s.venue AND c.coin = s.coin AND c.expiry = d.expiry

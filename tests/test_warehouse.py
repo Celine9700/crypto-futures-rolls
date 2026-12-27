@@ -1,20 +1,18 @@
+import calendar
 import datetime as dt
+import json
+from pathlib import Path
 
 import numpy as np
 import polars as pl
 import pytest
 from conftest import LISTED, START, build, expiry, market
 
+import download
 import study
 from warehouse import frame
 
 T = dt.datetime
-
-
-def test_settlement_averages_the_index_and_is_not_the_last_price(con):
-    price, last, minutes = con.execute("SELECT price, last_index, minutes FROM settlement WHERE series='um:BTCUSDT_210326'").fetchone()
-    assert minutes == 60 and price != last
-    assert price == pytest.approx(last / 1.0059 * (1 + 0.0001 * np.mean(range(60))))
 
 
 def names(con, sql):
@@ -35,7 +33,22 @@ def test_no_asof_query_ever_returns_an_unlisted_or_expired_contract(con):
             assert LISTED[code].replace(tzinfo=None) < t < expiry(code).replace(tzinfo=None) and known_at <= t
 
 
-def test_the_clean_market_has_no_holes_or_bad_prices(con):
+def test_panel_information_ends_one_hour_before_the_trade(con):
+    assert con.execute("""SELECT count(*) FROM panel p JOIN contracts c USING (series)
+                          WHERE c.known_at > p.day - INTERVAL 1 HOUR""").fetchone()[0] == 0
+    # Recompute one day's basis by hand.
+    day, series = T(2021, 2, 10, 8), "um:BTCUSDT_210326"
+    b = frame(con, f"SELECT event_time, close, volume, quote_volume FROM bars WHERE series='{series}'")
+    s = frame(con, "SELECT event_time, close AS spot FROM bars WHERE series='um:BTCUSDT:spot'")
+    j = b.join(s, on="event_time").filter(pl.col("event_time").is_between(day - dt.timedelta(hours=25), day - dt.timedelta(hours=2)))
+    assert len(j) == 24
+    got = con.execute("SELECT info_basis, info_volume FROM panel WHERE day=? AND series=?", [day, series]).fetchone()
+    assert got == pytest.approx(((j["close"] / j["spot"]).log().mean(), j["quote_volume"].sum()))
+
+
+def test_both_timestamp_units_land_on_the_same_hours(con):
+    q = dict(con.execute("SELECT series, n FROM quality WHERE check_name='microsecond_rows'").fetchall())
+    assert q["um:BTCUSDT:spot"] == 24 * 200 and q["um:BTCUSDT:perp"] == 0
     assert con.execute("SELECT sum(n) FROM quality WHERE check_name IN ('bad_timestamp','missing_bars','duplicate_rows','bad_ohlc')").fetchone()[0] == 0
 
 
@@ -55,31 +68,6 @@ def test_quality_checks_find_planted_faults(tmp_path):
     assert con.execute("SELECT venue, coin, expiry FROM missing_contracts").fetchall() == [("cm", "BTC", T(2021, 6, 25, 8))]
 
 
-def test_panel_information_ends_one_hour_before_the_trade(con):
-    assert con.execute("""SELECT count(*) FROM panel p JOIN contracts c USING (series)
-                          WHERE c.known_at > p.day - INTERVAL 1 HOUR""").fetchone()[0] == 0
-    # Recompute one day's basis by hand.
-    day, series = T(2021, 2, 10, 8), "um:BTCUSDT_210326"
-    b = frame(con, f"SELECT event_time, close, volume, quote_volume FROM bars WHERE series='{series}'")
-    s = frame(con, "SELECT event_time, close AS spot FROM bars WHERE series='um:BTCUSDT:spot'")
-    j = b.join(s, on="event_time").filter(pl.col("event_time").is_between(day - dt.timedelta(hours=25), day - dt.timedelta(hours=2)))
-    assert len(j) == 24
-    got = con.execute("SELECT info_basis, info_volume FROM panel WHERE day=? AND series=?", [day, series]).fetchone()
-    assert got == pytest.approx(((j["close"] / j["spot"]).log().mean(), j["quote_volume"].sum()))
-
-
-def test_continuous_series(con):
-    c = frame(con, "SELECT * FROM continuous('um', 'BTC', 7)")
-    rolls = c.filter("rolled")
-    assert rolls["day"].to_list() == [T(2021, 3, 19, 8), T(2021, 6, 18, 8)]
-    price = dict(((r[0], r[1]), r[2]) for r in con.execute("SELECT day, series, price FROM panel WHERE venue='um'").fetchall())
-    for prev, now in zip(c.iter_rows(named=True), c[1:].iter_rows(named=True)):
-        actual_new, actual_old = price[now["day"], prev["series"]], price[prev["day"], prev["series"]]
-        assert now["difference_adjusted"] - prev["difference_adjusted"] == pytest.approx(actual_new - actual_old, abs=1e-6)
-        assert now["ratio_adjusted"] / prev["ratio_adjusted"] == pytest.approx(actual_new / actual_old)
-    assert c["unadjusted"][-1] == c["difference_adjusted"][-1] == c["ratio_adjusted"][-1]
-
-
 def test_a_contract_closed_early_is_settled_then_and_not_carried_at_a_dead_price(tmp_path, costs, monkeypatch):
     bars, minute, fund = market()
     stop = int(dt.datetime(2021, 4, 20, 10, tzinfo=dt.timezone.utc).timestamp() * 1000)
@@ -97,6 +85,46 @@ def test_a_contract_closed_early_is_settled_then_and_not_carried_at_a_dead_price
     assert [str(t["day"].date()) for t in trades if t["action"] == "settle"] == ["2021-03-26", "2021-04-21"]
     # The next contract is still a full hedge, so nothing jumps.
     assert max(abs(b["ret"]) for b in book[60:]) < 0.02
+
+
+def test_archive_symbols_expire_on_the_last_friday_of_a_quarter():
+    symbols = json.loads((Path(__file__).parent / "fixtures" / "symbols.json").read_text())
+    assert len(symbols) > 200
+    for s in symbols:
+        d = download.expiry_of(s)
+        last = calendar.monthrange(d.year, d.month)[1]
+        assert d.month in (3, 6, 9, 12) and d.weekday() == 4 and d.day + 7 > last, s
+
+
+def test_settlement_averages_the_index_and_is_not_the_last_price(con):
+    p = con.execute("SELECT price, price_30m, price_60m, last_index, minutes FROM settlement WHERE series='um:BTCUSDT_210326'").fetchone()
+    base = p[3] / 1.0059
+    assert p[4] == 60 and p[0] == p[2] != p[3]
+    assert p[1] == pytest.approx(base * (1 + 0.0001 * np.mean(range(30, 60))))
+    assert p[2] == pytest.approx(base * (1 + 0.0001 * np.mean(range(60))))
+
+
+@pytest.mark.parametrize("code, right, wrong", [("240927", slice(0, 60), slice(30, 60)), ("241227", slice(30, 60), slice(0, 60))])
+def test_settlement_window_matches_published_prices_on_both_sides_of_the_rule_change(code, right, wrong):
+    # Real BTCUSDT index minutes. The window was one hour until November 2024 and is 30 minutes since.
+    f = json.loads((Path(__file__).parent / "fixtures" / "settlement.json").read_text())[code]
+    middle = (np.array(f["opens"]) + np.array(f["closes"])) / 2
+    assert len(middle) == 60
+    assert abs(middle[right].mean() / f["official"] - 1) < 1e-4
+    assert abs(middle[wrong].mean() / f["official"] - 1) > 2e-4
+    assert abs(f["closes"][-1] / f["official"] - 1) > 5e-4
+
+
+def test_continuous_series(con):
+    c = frame(con, "SELECT * FROM continuous('um', 'BTC', 7)")
+    rolls = c.filter("rolled")
+    assert rolls["day"].to_list() == [T(2021, 3, 19, 8), T(2021, 6, 18, 8)]
+    price = dict(((r[0], r[1]), r[2]) for r in con.execute("SELECT day, series, price FROM panel WHERE venue='um'").fetchall())
+    for prev, now in zip(c.iter_rows(named=True), c[1:].iter_rows(named=True)):
+        actual_new, actual_old = price[now["day"], prev["series"]], price[prev["day"], prev["series"]]
+        assert now["difference_adjusted"] - prev["difference_adjusted"] == pytest.approx(actual_new - actual_old, abs=1e-6)
+        assert now["ratio_adjusted"] / prev["ratio_adjusted"] == pytest.approx(actual_new / actual_old)
+    assert c["unadjusted"][-1] == c["difference_adjusted"][-1] == c["ratio_adjusted"][-1]
 
 
 def test_changing_the_future_does_not_move_past_decisions(tmp_path, data, costs, monkeypatch):

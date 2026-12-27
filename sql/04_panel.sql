@@ -15,8 +15,8 @@ JOIN reference_prices r ON r.reference = c.reference AND r.event_time = f.event_
 
 CREATE OR REPLACE TABLE panel AS
 WITH days AS (
-  SELECT unnest(generate_series(TIMESTAMP '{first_day}' + INTERVAL 8 HOUR,
-                                TIMESTAMP '{last_day}' + INTERVAL 8 HOUR, INTERVAL 1 DAY)) AS day),
+  SELECT unnest(generate_series(CAST(getvariable('first_day') AS TIMESTAMP) + INTERVAL 8 HOUR,
+                                CAST(getvariable('last_day') AS TIMESTAMP) + INTERVAL 8 HOUR, INTERVAL 1 DAY)) AS day),
 visible AS (
   SELECT d.day, c.*, c.last_day = d.day AS is_expiry
   FROM days d JOIN (
@@ -40,8 +40,8 @@ ORDER BY p.venue, p.coin, p.day, p.expiry;
 -- Prices of the coin itself and of the perpetual, plus funding paid since the last day.
 CREATE OR REPLACE TABLE reference AS
 WITH days AS (
-  SELECT unnest(generate_series(TIMESTAMP '{first_day}' + INTERVAL 8 HOUR,
-                                TIMESTAMP '{last_day}' + INTERVAL 8 HOUR, INTERVAL 1 DAY)) AS day),
+  SELECT unnest(generate_series(CAST(getvariable('first_day') AS TIMESTAMP) + INTERVAL 8 HOUR,
+                                CAST(getvariable('last_day') AS TIMESTAMP) + INTERVAL 8 HOUR, INTERVAL 1 DAY)) AS day),
 keys AS (SELECT DISTINCT venue, coin, inverse FROM contracts),
 grid AS (
   SELECT d.day, k.*, venue || ':' || coin || CASE WHEN inverse THEN 'USD:index' ELSE 'USDT:spot' END AS spot_series,

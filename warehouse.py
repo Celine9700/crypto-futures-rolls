@@ -15,6 +15,8 @@ import polars as pl
 ROOT = Path(__file__).parent
 RAW = ROOT / "data" / "raw"
 BAR_COLUMNS = ["raw_time", "open", "high", "low", "close", "volume", "close_time", "quote_volume"]
+BAR_SCHEMA = {"series": pl.String, "kind": pl.String, "raw_time": pl.Int64, "open": pl.Float64, "high": pl.Float64,
+              "low": pl.Float64, "close": pl.Float64, "volume": pl.Float64, "quote_volume": pl.Float64}
 
 
 def read_zip(path):
@@ -32,7 +34,7 @@ def read_bars(path):
 
 
 def series_name(path):
-    """Turn an archive path into a series name such as um:BTCUSDT_210625 or cm:BTCUSD:perp."""
+    """Turn an archive path into a series name such as um:BTCUSDT_241227 or cm:BTCUSD:perp."""
     parts = path.relative_to(RAW).parts
     if parts[0] == "spot":
         return "um:" + parts[3] + ":spot", "spot"
@@ -53,13 +55,14 @@ def stage(cutoff):
     if note.exists() and note.read_text() == str(len(files)):
         return out
     limit = int(dt.datetime.combine(cutoff, dt.time(), dt.timezone.utc).timestamp() * 1000)
+    ms = pl.when(pl.col("raw_time") > 10**14).then(pl.col("raw_time") // 1000).otherwise(pl.col("raw_time"))
     groups = {}
     for p in files:
         if "fundingRate" not in p.parts:
             groups.setdefault((*series_name(p), "1m" in p.parts), []).append(p)
     hourly, minute = [], []
     for (series, kind, is_minute), paths in groups.items():
-        t = pl.concat([read_bars(p) for p in paths]).filter(pl.col("raw_time") < limit)
+        t = pl.concat([read_bars(p) for p in paths]).filter(ms < limit)
         t = t.select(pl.lit(series).alias("series"), pl.lit(kind).alias("kind"), pl.all())
         if is_minute:
             t = t.with_columns(pl.lit(series.removesuffix(":index")).alias("series"))
@@ -78,7 +81,7 @@ def stage(cutoff):
             name = "cm:" + p.stem.removeprefix("funding_").removesuffix("_PERP") + ":perp"
             rows.append(pl.DataFrame({"series": [name] * len(j), "raw_time": [x["fundingTime"] for x in j],
                                       "rate": [float(x["fundingRate"]) for x in j]}))
-    pl.concat(rows).filter(pl.col("raw_time") < limit).write_parquet(out / "funding.parquet")
+    pl.concat(rows).filter(ms < limit).write_parquet(out / "funding.parquet")
     note.write_text(str(len(files)))
     return out
 
@@ -87,14 +90,16 @@ def build(folder, first_day, last_day):
     """Build every table from staged parquet files and return the connection."""
     con = duckdb.connect()
     con.execute("SET memory_limit='600MB'; SET threads=2")
+    # DuckDB guesses the generated day list has one row and picks a loop join that runs for minutes.
+    con.execute("SET asof_loop_join_threshold=0")
     con.execute(f"SET temp_directory='{(ROOT / 'data' / 'tmp').as_posix()}'")
     folder = Path(folder).as_posix()
     con.execute(f"CREATE VIEW raw_bars AS SELECT * FROM read_parquet('{folder}/bars.parquet')")
     con.execute(f"CREATE VIEW raw_index_1m AS SELECT * FROM read_parquet('{folder}/index_1m.parquet')")
     con.execute(f"CREATE VIEW raw_funding AS SELECT * FROM read_parquet('{folder}/funding.parquet')")
-    for name in ('01_tables', '02_asof', '04_panel', '03_quality', '05_continuous'):
-        sql = (ROOT / "sql" / f"{name}.sql").read_text()
-        con.execute(sql.format(first_day=dt.date.fromisoformat(str(first_day)), last_day=dt.date.fromisoformat(str(last_day))))
+    con.execute(f"SET VARIABLE first_day = '{first_day}'; SET VARIABLE last_day = '{last_day}'")
+    for name in ("01_tables", "02_asof", "04_panel", "03_quality", "05_continuous"):
+        con.execute((ROOT / "sql" / f"{name}.sql").read_text())
     return con
 
 

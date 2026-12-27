@@ -39,11 +39,11 @@ def market(change_from=None, seed=3):
         volume[:, late] = volume[::-1, late] * 5
     bars, k = [], 0
 
-    def add(series, kind, close, vol, keep):
-        bars.append(pl.DataFrame({"series": series, "kind": kind, "raw_time": times[keep], "open": close[keep], "high": close[keep] * 1.001,
+    def add(series, kind, close, vol, keep, unit=1):
+        bars.append(pl.DataFrame({"series": series, "kind": kind, "raw_time": times[keep] * unit, "open": close[keep], "high": close[keep] * 1.001,
                                   "low": close[keep] * 0.999, "close": close[keep], "volume": vol[keep], "quote_volume": vol[keep] * close[keep]}))
     every = np.ones(HOURS, bool)
-    add("um:BTCUSDT:spot", "spot", spot, volume[0], every)
+    add("um:BTCUSDT:spot", "spot", spot, volume[0], every, unit=1000)      # microseconds, like spot files from 2025
     add("cm:BTCUSD:index", "index", spot * 0.9995, volume[0] * 0, every)
     add("um:BTCUSDT:perp", "perp", spot * (1 + wobble[1]), volume[1], every)
     add("cm:BTCUSD:perp", "perp", spot * (1 + wobble[1]), volume[1], every)

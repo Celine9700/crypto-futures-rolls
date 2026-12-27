@@ -1,4 +1,7 @@
 """Turn the warehouse into daily accounts for every rule and compare them."""
+import csv
+import datetime as dt
+import json
 from collections import defaultdict
 
 import numpy as np
@@ -6,9 +9,9 @@ import numpy as np
 import engine
 import rules
 import stats
-from warehouse import frame
+from warehouse import ROOT, frame
 
-PROTOCOL = {"margin": {}, "carry_rule": {"min_days": 7, "min_volume_usd": {"um": 0, "cm": 0}}}
+PROTOCOL = json.loads((ROOT / "protocol.json").read_text()) if (ROOT / "protocol.json").exists() else {}
 INFO = ("series", "days_to_expiry", "info_basis", "info_volume")
 
 
@@ -40,6 +43,14 @@ def as_perpetual(days):
                "price": d["perp"], "can_trade": d["perp_can_trade"], "multiplier": 100 if d["coin"] == "BTC" else 10}
         out.append({**d, "contracts": [row] if d["perp"] else []})
     return out
+
+
+def make_costs(name="base"):
+    c = PROTOCOL["costs"]
+    s = {**c, **c["scenarios"][name]}
+    spreads = json.loads((ROOT / "reports" / "spreads.json").read_text())["summary"]
+    table = {k: v["mean_bps"] for k, v in spreads.items()} | c["assumed_half_spread_bps"]
+    return engine.Costs(s["futures_fee"], s["spot_fee"], s["delivery_fee"], table, c["spot_half_spread_bps"], s.get("spread_multiple", 1.0))
 
 
 def rule_named(name, venue, coin, costs, choice):
@@ -112,6 +123,18 @@ def compare(a, b, block=20, reps=10_000):
         raise ValueError("the two strategies cover different days")
     t = stats.mean_test([(ra[k] - rb[k]) * 100 for k in keys], block, reps)
     return t
+
+
+def bill_returns(days):
+    """Daily return on three-month bills, using the last rate published at least two days earlier."""
+    with open(ROOT / "data" / "api" / "DTB3.csv") as f:
+        rows = [(dt.date.fromisoformat(r[0]), float(r[1])) for r in list(csv.reader(f))[1:] if r[1] not in ("", ".")]
+    out, i = {}, 0
+    for d in days:
+        while i + 1 < len(rows) and rows[i + 1][0] <= d.date() - dt.timedelta(days=2):
+            i += 1
+        out[d] = rows[i][1] / 100 / 365
+    return out
 
 
 def ledger(book, trades, day):

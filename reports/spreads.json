@@ -1,0 +1,1764 @@
+{
+ "summary": {
+  "cm:ADA:front": {
+   "n": 6,
+   "median_bps": 3.8012,
+   "mean_bps": 3.7182,
+   "max_bps": 4.2957
+  },
+  "cm:ADA:next": {
+   "n": 6,
+   "median_bps": 4.0609,
+   "mean_bps": 4.3866,
+   "max_bps": 7.6876
+  },
+  "cm:ADA:perp": {
+   "n": 6,
+   "median_bps": 1.3147,
+   "mean_bps": 1.3547,
+   "max_bps": 2.0211
+  },
+  "cm:ALL:front": {
+   "n": 49,
+   "median_bps": 2.0156,
+   "mean_bps": 2.5983,
+   "max_bps": 18.0242
+  },
+  "cm:ALL:next": {
+   "n": 49,
+   "median_bps": 2.6097,
+   "mean_bps": 2.765,
+   "max_bps": 8.3384
+  },
+  "cm:ALL:perp": {
+   "n": 84,
+   "median_bps": 0.7247,
+   "mean_bps": 1.192,
+   "max_bps": 10.45
+  },
+  "cm:BCH:front": {
+   "n": 6,
+   "median_bps": 2.8349,
+   "mean_bps": 3.3005,
+   "max_bps": 8.1976
+  },
+  "cm:BCH:next": {
+   "n": 6,
+   "median_bps": 2.9075,
+   "mean_bps": 3.5278,
+   "max_bps": 8.3384
+  },
+  "cm:BCH:perp": {
+   "n": 6,
+   "median_bps": 0.8163,
+   "mean_bps": 0.9137,
+   "max_bps": 2.2003
+  },
+  "cm:BNB:perp": {
+   "n": 6,
+   "median_bps": 0.1423,
+   "mean_bps": 0.1522,
+   "max_bps": 0.2412
+  },
+  "cm:BTC:front": {
+   "n": 6,
+   "median_bps": 0.0383,
+   "mean_bps": 0.0789,
+   "max_bps": 0.2523
+  },
+  "cm:BTC:next": {
+   "n": 6,
+   "median_bps": 0.1191,
+   "mean_bps": 0.1544,
+   "max_bps": 0.35
+  },
+  "cm:BTC:perp": {
+   "n": 6,
+   "median_bps": 0.0102,
+   "mean_bps": 0.0119,
+   "max_bps": 0.0186
+  },
+  "cm:DOT:front": {
+   "n": 6,
+   "median_bps": 3.6606,
+   "mean_bps": 6.4977,
+   "max_bps": 18.0242
+  },
+  "cm:DOT:next": {
+   "n": 6,
+   "median_bps": 3.3911,
+   "mean_bps": 4.0288,
+   "max_bps": 7.333
+  },
+  "cm:DOT:perp": {
+   "n": 6,
+   "median_bps": 1.2123,
+   "mean_bps": 1.1173,
+   "max_bps": 1.3479
+  },
+  "cm:EOS:perp": {
+   "n": 6,
+   "median_bps": 7.7422,
+   "mean_bps": 7.977,
+   "max_bps": 10.45
+  },
+  "cm:ETC:perp": {
+   "n": 6,
+   "median_bps": 0.6392,
+   "mean_bps": 0.6417,
+   "max_bps": 0.9501
+  },
+  "cm:ETH:front": {
+   "n": 6,
+   "median_bps": 0.2801,
+   "mean_bps": 0.3502,
+   "max_bps": 0.8688
+  },
+  "cm:ETH:next": {
+   "n": 6,
+   "median_bps": 0.8051,
+   "mean_bps": 0.7707,
+   "max_bps": 1.5733
+  },
+  "cm:ETH:perp": {
+   "n": 6,
+   "median_bps": 0.021,
+   "mean_bps": 0.0218,
+   "max_bps": 0.0322
+  },
+  "cm:FIL:perp": {
+   "n": 6,
+   "median_bps": 1.3203,
+   "mean_bps": 1.2777,
+   "max_bps": 1.5573
+  },
+  "cm:LINK:front": {
+   "n": 6,
+   "median_bps": 2.1709,
+   "mean_bps": 2.3789,
+   "max_bps": 4.1059
+  },
+  "cm:LINK:next": {
+   "n": 6,
+   "median_bps": 2.9739,
+   "mean_bps": 3.123,
+   "max_bps": 4.5516
+  },
+  "cm:LINK:perp": {
+   "n": 6,
+   "median_bps": 0.7107,
+   "mean_bps": 0.7817,
+   "max_bps": 1.1948
+  },
+  "cm:LTC:front": {
+   "n": 6,
+   "median_bps": 1.4515,
+   "mean_bps": 1.6152,
+   "max_bps": 2.5025
+  },
+  "cm:LTC:next": {
+   "n": 6,
+   "median_bps": 2.0423,
+   "mean_bps": 2.3189,
+   "max_bps": 3.8437
+  },
+  "cm:LTC:perp": {
+   "n": 6,
+   "median_bps": 0.7714,
+   "mean_bps": 0.7348,
+   "max_bps": 0.8134
+  },
+  "cm:SOL:front": {
+   "n": 1,
+   "median_bps": 0.7964,
+   "mean_bps": 0.7964,
+   "max_bps": 0.7964
+  },
+  "cm:SOL:next": {
+   "n": 1,
+   "median_bps": 2.7896,
+   "mean_bps": 2.7896,
+   "max_bps": 2.7896
+  },
+  "cm:SOL:perp": {
+   "n": 6,
+   "median_bps": 0.1482,
+   "mean_bps": 0.183,
+   "max_bps": 0.4123
+  },
+  "cm:TRX:perp": {
+   "n": 6,
+   "median_bps": 0.6378,
+   "mean_bps": 0.6241,
+   "max_bps": 0.8798
+  },
+  "cm:XRP:front": {
+   "n": 6,
+   "median_bps": 2.7984,
+   "mean_bps": 3.1468,
+   "max_bps": 5.1735
+  },
+  "cm:XRP:next": {
+   "n": 6,
+   "median_bps": 4.0201,
+   "mean_bps": 3.8061,
+   "max_bps": 6.0681
+  },
+  "cm:XRP:perp": {
+   "n": 6,
+   "median_bps": 0.9105,
+   "mean_bps": 0.8968,
+   "max_bps": 1.0288
+  },
+  "um:ALL:front": {
+   "n": 20,
+   "median_bps": 0.5561,
+   "mean_bps": 0.5188,
+   "max_bps": 0.9899
+  },
+  "um:ALL:next": {
+   "n": 14,
+   "median_bps": 1.1704,
+   "mean_bps": 1.5301,
+   "max_bps": 3.4849
+  },
+  "um:BTC:front": {
+   "n": 10,
+   "median_bps": 0.4381,
+   "mean_bps": 0.3865,
+   "max_bps": 0.6113
+  },
+  "um:BTC:next": {
+   "n": 7,
+   "median_bps": 1.0193,
+   "mean_bps": 1.2744,
+   "max_bps": 3.2364
+  },
+  "um:ETH:front": {
+   "n": 10,
+   "median_bps": 0.6608,
+   "mean_bps": 0.6511,
+   "max_bps": 0.9899
+  },
+  "um:ETH:next": {
+   "n": 7,
+   "median_bps": 2.0823,
+   "mean_bps": 1.7858,
+   "max_bps": 3.4849
+  }
+ },
+ "rows": [
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_230630",
+   "date": "2023-06-15",
+   "days_to_expiry": 15,
+   "half_spread_bps": 0.6112519536344481
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 0.39643790856721906
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_230929",
+   "date": "2023-08-15",
+   "days_to_expiry": 45,
+   "half_spread_bps": 0.07713700587730558
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_230929",
+   "date": "2023-09-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.23057514366560744
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_231229",
+   "date": "2023-09-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 1.1635367021382006
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 0.26865375886731346
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_231229",
+   "date": "2023-11-15",
+   "days_to_expiry": 44,
+   "half_spread_bps": 0.5551388460957644
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_231229",
+   "date": "2023-12-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.5571306155163193
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 0.8718351420563621
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2023-11-15",
+   "days_to_expiry": 135,
+   "half_spread_bps": 3.2363998428563083
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2023-12-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 1.958942736792802
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.47979585124895213
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2024-02-15",
+   "days_to_expiry": 43,
+   "half_spread_bps": 0.14898891508223647
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240329",
+   "date": "2024-03-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.5402779351559922
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.0193002307886705
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240628",
+   "date": "2024-02-15",
+   "days_to_expiry": 134,
+   "half_spread_bps": 0.28617513985235876
+  },
+  {
+   "venue": "um",
+   "symbol": "BTCUSDT_240628",
+   "date": "2024-03-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 0.3846407673872979
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_230630",
+   "date": "2023-06-15",
+   "days_to_expiry": 15,
+   "half_spread_bps": 0.8359043556627606
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 0.7509074419901655
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_230929",
+   "date": "2023-08-15",
+   "days_to_expiry": 45,
+   "half_spread_bps": 0.06826466498488536
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_230929",
+   "date": "2023-09-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.6447469350545135
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_231229",
+   "date": "2023-09-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 3.484878700140083
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 0.5928396033882087
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_231229",
+   "date": "2023-11-15",
+   "days_to_expiry": 44,
+   "half_spread_bps": 0.4864472045112236
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_231229",
+   "date": "2023-12-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.6768676324765237
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 2.08228858463668
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2023-11-15",
+   "days_to_expiry": 135,
+   "half_spread_bps": 2.486901122575259
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2023-12-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 2.1419448278797035
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.9898734286059276
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2024-02-15",
+   "days_to_expiry": 43,
+   "half_spread_bps": 0.6196829322232806
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240329",
+   "date": "2024-03-15",
+   "days_to_expiry": 14,
+   "half_spread_bps": 0.8459218184093464
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.1771749793709383
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240628",
+   "date": "2024-02-15",
+   "days_to_expiry": 134,
+   "half_spread_bps": 0.5326817112348768
+  },
+  {
+   "venue": "um",
+   "symbol": "ETHUSDT_240628",
+   "date": "2024-03-15",
+   "days_to_expiry": 105,
+   "half_spread_bps": 0.595033001339282
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 3.862946712478568
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 4.5812497162512145
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 4.2957027083242965
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 2.6005991057235827
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 3.061271927188404
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.540474369246952
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 3.232781564088911
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.0283340565945194
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 4.117103242821459
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 3.739384590980432
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 4.8812846017965414
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 7.687643375136327
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.496797577923915
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 2.0211211621711733
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.952249095227233
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.0287661394332486
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.1392792615788994
+  },
+  {
+   "venue": "cm",
+   "symbol": "ADAUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.4900521125925634
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 2.92420186430414
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 2.7151918376486552
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 1.653251319237415
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 3.3889048391457397
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.745533462359362
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 2.6097146416353643
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 3.0669753410527405
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.099846729554646
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 8.197616227962845
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 1.2153179131477352
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 8.338395472107234
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 1.0147305141186214
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.31487682338636297
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.23941809589869606
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.6142368661941316
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.0951789149945168
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 2.200338597549241
+  },
+  {
+   "venue": "cm",
+   "symbol": "BCHUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.0183709550216633
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.20051427381844622
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.2411955986925361
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.17710957269584598
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.10753727152624523
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.09527792482590784
+  },
+  {
+   "venue": "cm",
+   "symbol": "BNBUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.0918096798337467
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 0.01634539062351396
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 0.016337402933971186
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 0.018460246452417974
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 0.018306945521694408
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.018279586530313082
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 0.3500289963681596
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.2523303527165802
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 0.3036785709172733
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.10993830102929607
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 0.05817697882239339
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 0.21573727682104696
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 0.022388729293828173
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.01648731999023959
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.01861330482439618
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.011840358192020825
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.00798015482554077
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.008068546917201668
+  },
+  {
+   "venue": "cm",
+   "symbol": "BTCUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.008574617726119109
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 1.5538507613906711
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 3.4791860365608787
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 2.738814309440564
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 7.333026709503601
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.6313649728762067
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.3030932056195903
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 4.5824386333715
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.9594664331376193
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 18.024184872657678
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 9.455555534284294
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 5.172036387871107
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 2.9257013888272514
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.9330809860060337
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.34793530317908
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.732294615524144
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.2279159571872944
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.26612115226422
+  },
+  {
+   "venue": "cm",
+   "symbol": "DOTUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.1967366721483519
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 6.4531182030586445
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 9.16474887470361
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 6.4992455901316974
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 6.309813264186718
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 8.98523213847539
+  },
+  {
+   "venue": "cm",
+   "symbol": "EOSUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 10.45003602228635
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.32189613488665964
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.3514266512115673
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7108272805971791
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.9501132897369018
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.9486667791262531
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETCUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.5675587591802302
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 0.026156219263216533
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 0.13228483208753553
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 0.032093504063453834
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 0.21284845730110877
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.07062772347387947
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 0.760669680080437
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.4895416443349762
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 0.8495296667957811
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 0.8687604843731798
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 0.6137660029975961
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.0955538853310707
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 1.5733462360526709
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.025836256844467574
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.03220169727645536
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.019987753617004524
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.015999932250632246
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.015118968295071512
+  },
+  {
+   "venue": "cm",
+   "symbol": "ETHUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.021925083539083526
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.1240927153494347
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.557343049423596
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.8795548661319917
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.31161342812599
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.3290679399591518
+  },
+  {
+   "venue": "cm",
+   "symbol": "FILUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.464315033023799
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 1.9591004036245174
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 4.247499268763713
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 4.105912688938827
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 4.5516060631421205
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.3343910696618395
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 2.6334425649968507
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 1.1626159615741078
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.8893843451577825
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.703678999523841
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 2.0074881077681885
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.314386919865802
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 2.1015874742520038
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7401230309718476
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.6812163535986139
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.631842415900293
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.1947536932901568
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.8249926473151723
+  },
+  {
+   "venue": "cm",
+   "symbol": "LINKUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.6172405575040407
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 2.1327580710135567
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 2.4384553714836734
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 0.8240552018075549
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 3.8437291144429433
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.5024712982221398
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 1.850738326982823
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 1.512666719911523
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 2.0431855207606437
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 1.3903791774065704
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 1.3289087206867172
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 2.0414942766916533
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 1.695698986692939
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.5260077585824836
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.813420511484723
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7631379230637828
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7170691904282432
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7797556745858945
+  },
+  {
+   "venue": "cm",
+   "symbol": "LTCUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.809239923255617
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 0.7963865511769125
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 2.7895723521141096
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.3108577351303431
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.23422547865101853
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.4123414468788907
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.06223272402586327
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.0395261318068244
+  },
+  {
+   "venue": "cm",
+   "symbol": "SOLUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.038614109452814925
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.6218626296774609
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.653820634022782
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.7157395499343363
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.4894229825226168
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.8797658020876485
+  },
+  {
+   "venue": "cm",
+   "symbol": "TRXUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.3838140168749274
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_230929",
+   "date": "2023-07-15",
+   "days_to_expiry": 76,
+   "half_spread_bps": 3.197287313504685
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_231229",
+   "date": "2023-07-15",
+   "days_to_expiry": 167,
+   "half_spread_bps": 5.474631416099427
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_231229",
+   "date": "2023-10-15",
+   "days_to_expiry": 75,
+   "half_spread_bps": 4.801694175674168
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240329",
+   "date": "2023-10-15",
+   "days_to_expiry": 166,
+   "half_spread_bps": 1.0219209690410676
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240329",
+   "date": "2024-01-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 1.293447552707406
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240628",
+   "date": "2024-01-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 2.231956138797468
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240628",
+   "date": "2024-04-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 2.3994211498123366
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240927",
+   "date": "2024-04-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 3.32006812087533
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240927",
+   "date": "2024-07-15",
+   "days_to_expiry": 74,
+   "half_spread_bps": 5.173479060090518
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_240927",
+   "date": "2024-09-16",
+   "days_to_expiry": 11,
+   "half_spread_bps": 2.0156176330630795
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_241227",
+   "date": "2024-07-15",
+   "days_to_expiry": 165,
+   "half_spread_bps": 4.720151222695236
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_241227",
+   "date": "2024-09-16",
+   "days_to_expiry": 102,
+   "half_spread_bps": 6.06805391410947
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2023-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.6927006575060924
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2023-10-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 1.028800512693798
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2024-01-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.8647522392679037
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2024-04-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.9735378397886547
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2024-07-15",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.9439933173205667
+  },
+  {
+   "venue": "cm",
+   "symbol": "XRPUSD_PERP",
+   "date": "2024-09-16",
+   "days_to_expiry": null,
+   "half_spread_bps": 0.8769226796246059
+  }
+ ]
+}
