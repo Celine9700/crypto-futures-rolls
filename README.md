@@ -79,6 +79,60 @@ python figures.py
 - Everything is on one exchange, and nothing here allows for the exchange failing.
 - While checking which data was available, I saw settlement prices for six dates in the test period. I had not seen any returns.
 
+## Development history
+
+The [original commits](https://github.com/Celine9700/crypto-futures-rolls/commits/a3b071ee89cf21eb0c120a0abb9c1ad203731383) record the December 2026 study. The [step-by-step history](https://github.com/Celine9700/crypto-futures-rolls/commits/79b35a3b3ee42b769efd97be134b65ab70595026) reconstructs the roll rules, contract data and settlement checks from that work. The dates in this sequence are illustrative.
+
+<details>
+<summary>Browse all 42 changes by date</summary>
+
+| Illustrative date | Change |
+| --- | --- |
+| [2021-08-12](https://github.com/Celine9700/crypto-futures-rolls/commit/b8736e5dc8ac250cea2f6f22458ad19da6babbca) | Roll the front contract a fixed number of days before expiry |
+| [2021-08-14](https://github.com/Celine9700/crypto-futures-rolls/commit/040142dcf12e92ec751cb7fadd526284d9a3d687) | Add rules for holding to settlement and following volume |
+| [2021-08-17](https://github.com/Celine9700/crypto-futures-rolls/commit/abdfdabc21fd2d43724200fce14d3abed8a3a9c3) | Set trading costs and collateral limits for the hedge |
+| [2021-08-19](https://github.com/Celine9700/crypto-futures-rolls/commit/4b54b3b0c78e00fe8513eaeb0aad436f9dc89795) | Roll for better carry only when the gain covers both trades |
+| [2021-08-24](https://github.com/Celine9700/crypto-futures-rolls/commit/637cad3758177943c0e8eae02dea6b793cf01a4e) | Track cash, coins and futures through trades and settlement |
+| [2021-08-25](https://github.com/Celine9700/crypto-futures-rolls/commit/bd00175edbf4e013e6692d2e27591c5a592ce7c4) | Check that rolling to a pricier contract creates no profit |
+| [2021-08-28](https://github.com/Celine9700/crypto-futures-rolls/commit/43839dbb04424b905d031ec9f267d7c421d4e649) | Check both roll fees and work through an inverse hedge by hand |
+| [2021-08-31](https://github.com/Celine9700/crypto-futures-rolls/commit/c0cb1926c6f3c118cd255253cca54ef74736bdcc) | Test the delivery fee and the basis earned at settlement |
+| [2021-09-03](https://github.com/Celine9700/crypto-futures-rolls/commit/feb3823bd72c874f71850c2fb2904ba3b7308c7d) | Resize the hedge a day after a margin breach |
+| [2021-09-05](https://github.com/Celine9700/crypto-futures-rolls/commit/2cdbe54f9a7ca7b79ef0477f9906f7c75e3a105d) | Test the exact roll date and the cost threshold for switching |
+| [2021-09-07](https://github.com/Celine9700/crypto-futures-rolls/commit/daa076ad0dc76d73564794f3c73b775d54364054) | Keep fill prices out of the roll decision |
+| [2021-09-13](https://github.com/Celine9700/crypto-futures-rolls/commit/73c3537c7360ced52a142aad5dd0277ac36ada89) | Bootstrap blocks of daily returns for the annual mean |
+| [2021-09-15](https://github.com/Celine9700/crypto-futures-rolls/commit/fdd1108534ee9c1b8cff8e078f3ab3e32ea01ebb) | Add Newey-West errors and Holm-adjusted p-values |
+| [2021-09-16](https://github.com/Celine9700/crypto-futures-rolls/commit/20066825b8f015ec6f49e1fea26482061123c1fa) | Cross-check the standard errors and p-values with statsmodels |
+| [2021-09-20](https://github.com/Celine9700/crypto-futures-rolls/commit/26e4ae6f9e4e79bf7fb872de183ac6542c586074) | Resample predictors and returns together for slope intervals |
+| [2021-09-23](https://github.com/Celine9700/crypto-futures-rolls/commit/8c1c85fdfa510976b143b051b3b0e4846eed4d2d) | Fit each forecast on returns that have already finished |
+| [2021-09-24](https://github.com/Celine9700/crypto-futures-rolls/commit/67a53cc0630e2b50b435133075a2c9cea871cfae) | Feed huge future returns into the forecast cutoff test |
+| [2021-09-28](https://github.com/Celine9700/crypto-futures-rolls/commit/e923aa1b2148333d691cc13be61e846a633c6f74) | Extract the 90-day yield, curve slope and weekly change |
+| [2021-09-30](https://github.com/Celine9700/crypto-futures-rolls/commit/8daad52d356a5cbd7b09616dd40ed4070ae6e331) | Measure forward returns on the same contracts from start to finish |
+| [2021-10-04](https://github.com/Celine9700/crypto-futures-rolls/commit/5204e82e85cf1039b5bf041a34cb5cf2fd99db2e) | Score each forecast horizon and adjust across all comparisons |
+| [2021-10-07](https://github.com/Celine9700/crypto-futures-rolls/commit/24ce9527c122a9d1503967085949127de7346eec) | Fit the spread on past closes and trade at the next close |
+| [2021-10-09](https://github.com/Celine9700/crypto-futures-rolls/commit/79474ec92255b405e8aa9b7c492d90ac7e152594) | Rerun the spread trades on a shorter price history |
+| [2024-05-02](https://github.com/Celine9700/crypto-futures-rolls/commit/cea03fbac55b1c99e6b595cecbc3c7abae5ae62d) | Read zipped candles with or without a header |
+| [2024-05-04](https://github.com/Celine9700/crypto-futures-rolls/commit/a1c499510d749fb3f161b1690d75d34c6da1f237) | Stage bars and funding in Parquet up to the cutoff |
+| [2024-05-08](https://github.com/Celine9700/crypto-futures-rolls/commit/526a149292d607b6e213803221f34fd810e055ee) | Parse contract terms and flag futures that stopped trading early |
+| [2024-05-10](https://github.com/Celine9700/crypto-futures-rolls/commit/af7f64ce2a619ed40971be5aa94087b276b41f29) | Drop post-expiry bars and mark each close when it becomes known |
+| [2024-05-14](https://github.com/Celine9700/crypto-futures-rolls/commit/25291161820cc62078d0d93c3decee516a858d24) | Test settlement against an hour of minute index prices |
+| [2024-05-19](https://github.com/Celine9700/crypto-futures-rolls/commit/5dd518eb1853d01c288cb5f8c19a3ef62ffefc31) | Hide contracts until the first bar closes and drop them at expiry |
+| [2024-05-22](https://github.com/Celine9700/crypto-futures-rolls/commit/2813e8956e2da76b77b42a87d389dd378f1a8b52) | Flag gaps, duplicate bars and prices stuck for a full day |
+| [2024-05-23](https://github.com/Celine9700/crypto-futures-rolls/commit/c103b16aede9e4999b278741fd55c05e0fb664a6) | Catch a missing quarter even if every coin skips it |
+| [2024-05-29](https://github.com/Celine9700/crypto-futures-rolls/commit/31f496a3b8693aa5e9e0818e6b00e1a1761b0005) | Freeze the basis and volume inputs an hour before the fill |
+| [2024-06-01](https://github.com/Celine9700/crypto-futures-rolls/commit/8baa4d274282b98182953580c9d54403f45a80b8) | Match funding payments to the latest known perpetual close |
+| [2024-06-05](https://github.com/Celine9700/crypto-futures-rolls/commit/9ebef1b530801ba2d601058935ab741f6d062e70) | Check both difference and ratio adjustments on roll days |
+| [2024-06-10](https://github.com/Celine9700/crypto-futures-rolls/commit/57750967a760561896a47a4cae169aaf804f9147) | Line up daily contract snapshots with forward returns |
+| [2024-06-14](https://github.com/Celine9700/crypto-futures-rolls/commit/18bee96e72ce764e48841ff22f4a60caa4790feb) | Run each hedge on the same dates and reconcile the fees |
+| [2024-06-17](https://github.com/Celine9700/crypto-futures-rolls/commit/5439e3da5e56f3d20ab7c37a79090f8a49d6ae2c) | Test settlement at the index when a contract closes early |
+| [2024-06-20](https://github.com/Celine9700/crypto-futures-rolls/commit/c1169e828f4f3a9ae461ca35c095272780373c45) | Rebuild the hedge one contract at a time |
+| [2024-06-23](https://github.com/Celine9700/crypto-futures-rolls/commit/7ab87b3394388c2f9b63b017c689436d70ff3572) | Change later prices and check that earlier orders hold up |
+| [2024-06-27](https://github.com/Celine9700/crypto-futures-rolls/commit/fa2841008d934ba2a141444b644b8833ef64d538) | Compare rules on matching days and list the roll-day entries |
+| [2024-07-02](https://github.com/Celine9700/crypto-futures-rolls/commit/8535ab03cc7a99279f282a46f4b57fe24e30f793) | Split basis income into time decay and changes in yield |
+| [2024-07-05](https://github.com/Celine9700/crypto-futures-rolls/commit/cf9ea959c6eaa0bf1ed14a494f315ab4d4514afa) | Match adjacent expiries only in hours when both traded |
+| [2024-07-09](https://github.com/Celine9700/crypto-futures-rolls/commit/79b35a3b3ee42b769efd97be134b65ab70595026) | Test pairs for cointegration and report returns after costs |
+
+</details>
+
 ## License
 
 Copyright 2026 Celine Sana. The [Apache License 2.0](LICENSE) covers the original source code, tests and build scripts, subject to the exclusions below. See [NOTICE](NOTICE) for attribution.
